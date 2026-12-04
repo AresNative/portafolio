@@ -1,236 +1,320 @@
-
 import { SvgMail } from "../../assets/mail";
 import { SvgPdf } from "../../assets/pdf";
-import { useEffect, useState } from "react";
 
-// Función para calcular edad dinámica
+// ---------- Configuración del perfil ----------
+// Cambia aquí y toda la página se actualiza.
+const PROFILE = {
+    birthDate: new Date(2002, 11, 20), // 20 dic 2002
+    careerStart: new Date(2018, 0, 1), // ene 2018 — inicio en desarrollo (ajústalo si prefieres mar 2019)
+    email: "juanerpgr@gmail.com",
+    cvPath: "./documents/cve.pdf",
+} as const;
+
 function calculateAge(birthDate: Date): number {
     const today = new Date();
     let age = today.getFullYear() - birthDate.getFullYear();
     const monthDiff = today.getMonth() - birthDate.getMonth();
-
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-        age--;
-    }
-
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) age--;
     return age;
 }
 
-// Función para calcular experiencia dinámica
-export function calculateExperience(startDate: Date): number {
+function calculateExperience(startDate: Date): number {
     const today = new Date();
     let years = today.getFullYear() - startDate.getFullYear();
     const monthDiff = today.getMonth() - startDate.getMonth();
-
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < startDate.getDate())) {
-        years--;
-    }
-
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < startDate.getDate())) years--;
     return years;
 }
 
+// Calculado una sola vez (evita flash de "0 años" y useEffect innecesario)
+const AGE = calculateAge(PROFILE.birthDate);
+const EXPERIENCE = calculateExperience(PROFILE.careerStart);
+
 function Home() {
-    const [age, setAge] = useState<number>(0);
-    const [experience, setExperience] = useState<number>(0);
-
-    useEffect(() => {
-        const birthDate = new Date(2002, 11, 20); // Diciembre 20, 2002 (mes 0-indexed)
-        const startDate = new Date(2019, 2, 1); // Marzo 1, 2019
-
-        setAge(calculateAge(birthDate));
-        setExperience(calculateExperience(startDate));
-    }, []);
-
     return (
-        <>
-            <main className="w-full min-h-screen bg-gradient-to-br from-gray-900 to-black p-4">
-                <div className="max-w-7xl mx-auto">
-                    {/* Grid Container */}
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-auto">
+        <main className="w-full min-h-screen bg-gradient-to-br from-gray-900 to-black p-4">
+            <div className="max-w-7xl mx-auto">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-auto">
 
-                        {/* Tarjeta Principal - Ocupa 2 columnas en desktop */}
-                        <section className="lg:col-span-2 lg:row-span-2">
-                            <div className="bg-gradient-to-br from-indigo-900/80 to-purple-900/80 rounded-3xl p-8 h-full backdrop-blur-sm border border-white/10 shadow-2xl">
-                                <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
-                                    <div className="w-48 h-48 rounded-3xl overflow-hidden border-4 border-white/20 shadow-xl flex-shrink-0">
+                    {/* ================= HERO ================= */}
+                    <section className="lg:col-span-2 lg:row-span-2">
+                        <div className="bg-gradient-to-br from-indigo-900/80 to-purple-900/80 rounded-3xl p-8 h-full backdrop-blur-sm border border-white/10 shadow-2xl">
+                            <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
+                                <div className="relative flex-shrink-0">
+                                    <div className="w-48 h-48 rounded-3xl overflow-hidden border-4 border-white/20 shadow-xl">
                                         <img
                                             src="perfil.jpg"
-                                            alt="Juan José"
+                                            alt="Juan José Eusebio Rodríguez, Full-Stack Developer"
                                             className="w-full h-full object-cover"
+                                            loading="eager"
                                         />
                                     </div>
-                                    <div className="flex-1">
-                                        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                                            Hola! 👋 Soy <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Juan José</span>
-                                        </h1>
-                                        <div className="prose prose-lg max-w-none">
-                                            <p className="text-gray-200 text-lg leading-relaxed">
-                                                <span className="text-cyan-300 font-semibold">Técnico Programador</span> con experiencia en diversas áreas.
-                                            </p>
-                                            <p className="text-gray-200 text-lg leading-relaxed mt-4">
-                                                Me especializo en el desarrollo <span className="text-purple-300 font-semibold">front-end</span>, aunque también conozco tecnologías <span className="text-pink-300 font-semibold">back-end</span>, lo que me permite desempeñarme en roles <span className="text-yellow-300 font-semibold">full-stack</span> sin muchas complicaciones.
-                                            </p>
-                                        </div>
-                                    </div>
+                                    <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-medium backdrop-blur whitespace-nowrap">
+                                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                                        Disponible para proyectos
+                                    </span>
                                 </div>
-                            </div>
-                        </section>
 
-                        {/* Tarjeta de Edad */}
-                        <section className="group">
-                            <div className="bg-gradient-to-br from-red-500/90 to-pink-600/90 rounded-3xl p-8 h-full flex flex-col items-center justify-center text-center backdrop-blur-sm border border-white/10 shadow-xl hover:scale-[1.02] transition-transform duration-300">
-                                <h3 className="text-white/90 text-lg font-semibold mb-2 tracking-wider">EDAD</h3>
-                                <div className="text-white text-7xl md:text-8xl font-bold mb-2 drop-shadow-lg">
-                                    {age}
-                                </div>
-                                <div className="text-white/80 font-bold text-lg tracking-wider">
-                                    AÑOS
-                                </div>
-                            </div>
-                        </section>
-
-                        {/* Tarjeta de Email */}
-                        <section className="group">
-                            <a href="mailto:juanerpgr@gmail.com" target="_blank" className="block h-full">
-                                <div className="bg-gradient-to-br from-blue-500/90 to-cyan-600/90 rounded-3xl p-8 h-full flex flex-col items-center justify-center text-center backdrop-blur-sm border border-white/10 shadow-xl hover:scale-[1.02] hover:rotate-[-2deg] transition-all duration-300">
-                                    <SvgMail className="w-40 h-40 fill-white drop-shadow-lg group-hover:scale-110 transition-transform duration-300" />
-                                    <p className="text-white font-semibold mt-4 text-lg">Contáctame</p>
-                                </div>
-                            </a>
-                        </section>
-
-                        {/* Tarjeta de Pasión */}
-                        <section className="lg:col-span-2">
-                            <div
-                                className="relative rounded-3xl overflow-hidden h-full min-h-[200px] border border-white/10 shadow-xl group"
-                                style={{
-                                    backgroundImage: `url('/img/coding.gif')`,
-                                    backgroundSize: 'cover',
-                                    backgroundPosition: 'center'
-                                }}
-                            >
-                                <div className="absolute inset-0 bg-black/60 backdrop-blur-sm group-hover:bg-black/70 transition-all duration-300" />
-                                <div className="relative z-10 p-8 h-full flex items-center">
-                                    <p className="text-white text-xl md:text-2xl font-medium leading-relaxed">
-                                        Disfruto mucho del proceso de desarrollo de nuevos proyectos, desde la concepción de la idea hasta la planificación de su ejecución.
+                                <div className="flex-1 text-center md:text-left">
+                                    <p className="text-sm uppercase tracking-widest text-cyan-300/80 font-semibold mb-2">
+                                        Full-Stack Developer · +{EXPERIENCE} años
                                     </p>
-                                </div>
-                            </div>
-                        </section>
 
-                        {/* Tarjeta de Experiencia */}
-                        <section className="group">
-                            <div className="bg-gradient-to-br from-red-500/90 to-pink-600/90 rounded-3xl p-8 h-full flex flex-col items-center justify-center text-center backdrop-blur-sm border border-white/10 shadow-xl hover:scale-[1.02] transition-transform duration-300">
-                                <h3 className="text-white/90 text-lg font-semibold mb-2 tracking-wider">EXPERIENCIA</h3>
-                                <div className="text-white text-7xl md:text-8xl font-bold mb-2 drop-shadow-lg">
-                                    {experience}
-                                </div>
-                                <div className="text-white/80 font-bold text-lg tracking-wider">
-                                    AÑOS
-                                </div>
-                            </div>
-                        </section>
+                                    <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
+                                        Hola 👋 Soy{" "}
+                                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
+                                            Juan José
+                                        </span>
+                                    </h1>
 
-                        {/* Tarjeta de CV */}
-                        <section className="group">
-                            <a href="./documents/cve.pdf" download="cve_juan_jose_eusebio_rodriguez.pdf" className="block h-full">
-                                <div className="bg-gradient-to-br from-blue-500/90 to-cyan-600/90 rounded-3xl p-8 h-full flex flex-col items-center justify-center text-center backdrop-blur-sm border border-white/10 shadow-xl hover:scale-[1.02] hover:rotate-[-2deg] transition-all duration-300">
-                                    <SvgPdf className="w-40 h-40 fill-white drop-shadow-lg group-hover:scale-110 transition-transform duration-300" />
-                                    <p className="text-white font-semibold mt-4 text-lg">Descargar CV</p>
-                                </div>
-                            </a>
-                        </section>
+                                    <p className="text-gray-200 text-lg leading-relaxed">
+                                        Construyo aplicaciones web{" "}
+                                        <span className="text-cyan-300 font-semibold">escalables</span> y
+                                        optimizo sistemas heredados. Combino un front-end sólido en{" "}
+                                        <span className="text-purple-300 font-semibold">React / TypeScript</span>{" "}
+                                        con bases de back-end en{" "}
+                                        <span className="text-pink-300 font-semibold">.NET 8 / SQL Server</span>{" "}
+                                        para entregar soluciones orientadas a la{" "}
+                                        <span className="text-yellow-300 font-semibold">reducción de costos</span>{" "}
+                                        y la mejora del rendimiento.
+                                    </p>
 
-                        {/* Tarjeta de Tecnologías */}
-                        <section className="lg:col-span-2">
-                            <div className="bg-gray-800/50 backdrop-blur-sm rounded-3xl p-8 border border-white/10 shadow-xl">
-                                <h2 className="text-3xl font-bold text-white mb-8 text-center">Stack Tecnológico</h2>
+                                    <div className="flex flex-wrap justify-center md:justify-start gap-2 mt-5">
+                                        {["React", "TypeScript", ".NET 8", "SQL Server", "Next.js", "Ionic"].map((t) => (
+                                            <span
+                                                key={t}
+                                                className="px-3 py-1 rounded-full bg-white/10 border border-white/10 text-sm text-gray-100"
+                                            >
+                                                {t}
+                                            </span>
+                                        ))}
+                                    </div>
 
-                                <div className="space-y-8">
-                                    {/* Front-end */}
-                                    <div>
-                                        <h3 className="text-xl font-semibold text-cyan-300 mb-4 flex items-center">
-                                            <span className="w-3 h-3 bg-cyan-400 rounded-full mr-2"></span>
-                                            Front-end
-                                        </h3>
-                                        <div className="flex flex-wrap gap-4">
-                                            {['html5', 'javascript', 'react', 'redux', 'typescript', 'ionic'].map((tech) => (
-                                                <TechIcon key={tech} name={tech} />
-                                            ))}
+                                    <div className="grid grid-cols-3 gap-4 mt-6 max-w-md mx-auto md:mx-0">
+                                        <div>
+                                            <p className="text-2xl md:text-3xl font-bold text-cyan-300">+{EXPERIENCE}</p>
+                                            <p className="text-xs text-gray-400 uppercase tracking-wider">Años exp.</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-2xl md:text-3xl font-bold text-purple-300">−67%</p>
+                                            <p className="text-xs text-gray-400 uppercase tracking-wider">Tiempo facturas</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-2xl md:text-3xl font-bold text-pink-300">+30%</p>
+                                            <p className="text-xs text-gray-400 uppercase tracking-wider">Rendimiento</p>
                                         </div>
                                     </div>
 
-                                    {/* Estilos */}
-                                    <div>
-                                        <h3 className="text-xl font-semibold text-purple-300 mb-4 flex items-center">
-                                            <span className="w-3 h-3 bg-purple-400 rounded-full mr-2"></span>
-                                            Estilos
-                                        </h3>
-                                        <div className="flex flex-wrap gap-4">
-                                            {['css3', 'sass', 'bootstrap', 'tailwindcss'].map((tech) => (
-                                                <TechIcon key={tech} name={tech} />
-                                            ))}
-                                        </div>
-                                    </div>
-
-                                    {/* Back-end */}
-                                    <div>
-                                        <h3 className="text-xl font-semibold text-pink-300 mb-4 flex items-center">
-                                            <span className="w-3 h-3 bg-pink-400 rounded-full mr-2"></span>
-                                            Back-end
-                                        </h3>
-                                        <div className="flex flex-wrap gap-4">
-                                            {['java', 'php', 'apachecordova', 'nodejs', 'express'].map((tech) => (
-                                                <TechIcon key={tech} name={tech} />
-                                            ))}
-                                        </div>
-                                    </div>
-
-                                    {/* Base de datos */}
-                                    <div>
-                                        <h3 className="text-xl font-semibold text-yellow-300 mb-4 flex items-center">
-                                            <span className="w-3 h-3 bg-yellow-400 rounded-full mr-2"></span>
-                                            Base de datos
-                                        </h3>
-                                        <div className="flex flex-wrap gap-4">
-                                            {['firebase', 'mysql', 'microsoftsqlserver', 'sqlite', 'mongodb'].map((tech) => (
-                                                <TechIcon key={tech} name={tech} />
-                                            ))}
-                                        </div>
-                                    </div>
-
-                                    {/* Herramientas */}
-                                    <div>
-                                        <h3 className="text-xl font-semibold text-green-300 mb-4 flex items-center">
-                                            <span className="w-3 h-3 bg-green-400 rounded-full mr-2"></span>
-                                            Herramientas
-                                        </h3>
-                                        <div className="flex flex-wrap gap-4">
-                                            {['android', 'vscode', 'postman', 'git', 'github', 'azure'].map((tech) => (
-                                                <TechIcon key={tech} name={tech} />
-                                            ))}
-                                        </div>
-                                    </div>
-
-                                    {/* Tecnologías en práctica */}
-                                    <div>
-                                        <h3 className="text-xl font-semibold text-orange-300 mb-4 flex items-center">
-                                            <span className="w-3 h-3 bg-orange-400 rounded-full mr-2"></span>
-                                            Tecnologías en práctica
-                                        </h3>
-                                        <div className="flex flex-wrap gap-4">
-                                            {['csharp', 'python'].map((tech) => (
-                                                <TechIcon key={tech} name={tech} />
-                                            ))}
-                                        </div>
+                                    <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-7">
+                                        <a
+                                            href="#stack"
+                                            aria-label="Ver stack tecnológico"
+                                            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-semibold shadow-lg hover:shadow-2xl hover:scale-105 transition"
+                                        >
+                                            Ver stack
+                                        </a>
+                                        <a
+                                            href={`mailto:${PROFILE.email}`}
+                                            aria-label="Enviar correo"
+                                            className="px-5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white font-semibold hover:bg-white/20 transition"
+                                        >
+                                            Contacto
+                                        </a>
+                                        <a
+                                            href={PROFILE.cvPath}
+                                            download="cve_juan_jose_eusebio_rodriguez.pdf"
+                                            aria-label="Descargar CV en PDF"
+                                            className="px-5 py-2.5 rounded-xl text-gray-200 hover:text-white font-semibold transition underline-offset-4 hover:underline"
+                                        >
+                                            Descargar CV →
+                                        </a>
                                     </div>
                                 </div>
                             </div>
-                        </section>
-                    </div>
+                        </div>
+                    </section>
+
+                    {/* ================= EDAD ================= */}
+                    <section>
+                        <div className="bg-gradient-to-br from-rose-500/90 to-pink-600/90 rounded-3xl p-8 h-full flex flex-col items-center justify-center text-center backdrop-blur-sm border border-white/10 shadow-xl hover:scale-[1.02] transition-transform duration-300">
+                            <h3 className="text-white/90 text-lg font-semibold mb-2 tracking-wider">EDAD</h3>
+                            <div className="text-white text-7xl md:text-8xl font-bold mb-2 drop-shadow-lg">
+                                {AGE}
+                            </div>
+                            <div className="text-white/80 font-bold text-lg tracking-wider">AÑOS</div>
+                        </div>
+                    </section>
+
+                    {/* ================= EMAIL ================= */}
+                    <section className="group">
+                        <a
+                            href={`mailto:${PROFILE.email}`}
+                            aria-label={`Enviar correo a ${PROFILE.email}`}
+                            className="block h-full"
+                        >
+                            <div className="bg-gradient-to-br from-blue-500/90 to-cyan-600/90 rounded-3xl p-8 h-full flex flex-col items-center justify-center text-center backdrop-blur-sm border border-white/10 shadow-xl hover:scale-[1.02] hover:rotate-[-2deg] transition-all duration-300">
+                                <SvgMail className="w-32 h-32 fill-white drop-shadow-lg group-hover:scale-110 transition-transform duration-300" />
+                                <p className="text-white font-semibold mt-4 text-lg">Contáctame</p>
+                                <p className="text-white/80 text-xs break-all mt-1">{PROFILE.email}</p>
+                            </div>
+                        </a>
+                    </section>
+
+                    {/* ================= PASIÓN ================= */}
+                    <section className="lg:col-span-2">
+                        <div
+                            className="relative rounded-3xl overflow-hidden h-full min-h-[200px] border border-white/10 shadow-xl group"
+                            style={{
+                                backgroundImage: `url('/img/coding.gif')`,
+                                backgroundSize: "cover",
+                                backgroundPosition: "center",
+                            }}
+                        >
+                            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm group-hover:bg-black/70 transition-all duration-300" />
+                            <div className="relative z-10 p-8 h-full flex items-center">
+                                <p className="text-white text-xl md:text-2xl font-medium leading-relaxed">
+                                    Disfruto mucho del proceso de desarrollo de nuevos proyectos, desde la
+                                    concepción de la idea hasta la planificación de su ejecución.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* ================= EXPERIENCIA (color diferenciado) ================= */}
+                    <section>
+                        <div className="bg-gradient-to-br from-amber-500/90 to-orange-600/90 rounded-3xl p-8 h-full flex flex-col items-center justify-center text-center backdrop-blur-sm border border-white/10 shadow-xl hover:scale-[1.02] transition-transform duration-300">
+                            <h3 className="text-white/90 text-lg font-semibold mb-2 tracking-wider">EXPERIENCIA</h3>
+                            <div className="text-white text-7xl md:text-8xl font-bold mb-2 drop-shadow-lg">
+                                {EXPERIENCE}
+                            </div>
+                            <div className="text-white/80 font-bold text-lg tracking-wider">AÑOS</div>
+                        </div>
+                    </section>
+
+                    {/* ================= CV ================= */}
+                    <section className="group">
+                        <a
+                            href={PROFILE.cvPath}
+                            download="cve_juan_jose_eusebio_rodriguez.pdf"
+                            aria-label="Descargar CV en PDF"
+                            className="block h-full"
+                        >
+                            <div className="bg-gradient-to-br from-blue-500/90 to-cyan-600/90 rounded-3xl p-8 h-full flex flex-col items-center justify-center text-center backdrop-blur-sm border border-white/10 shadow-xl hover:scale-[1.02] hover:rotate-[-2deg] transition-all duration-300">
+                                <SvgPdf className="w-32 h-32 fill-white drop-shadow-lg group-hover:scale-110 transition-transform duration-300" />
+                                <p className="text-white font-semibold mt-4 text-lg">Descargar CV</p>
+                            </div>
+                        </a>
+                    </section>
+
+                    {/* ================= STACK ================= */}
+                    <section id="stack" className="lg:col-span-2 scroll-mt-6">
+                        <div className="bg-gray-800/50 backdrop-blur-sm rounded-3xl p-8 border border-white/10 shadow-xl">
+                            <h2 className="text-3xl font-bold text-white mb-2 text-center">Stack Tecnológico</h2>
+                            <p className="text-gray-400 text-sm text-center mb-8">
+                                Herramientas que uso a diario para construir y optimizar productos.
+                            </p>
+
+                            <div className="space-y-8">
+                                {/* Front-end */}
+                                <div>
+                                    <h3 className="text-xl font-semibold text-cyan-300 mb-4 flex items-center">
+                                        <span className="w-3 h-3 bg-cyan-400 rounded-full mr-2" />
+                                        Front-end
+                                    </h3>
+                                    <div className="flex flex-wrap gap-4">
+                                        {["html5", "javascript", "react", "redux", "typescript", "ionic", "nextjs", "angular", "reacthookform"].map((tech) => (
+                                            <TechIcon key={tech} name={tech} />
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Estilos */}
+                                <div>
+                                    <h3 className="text-xl font-semibold text-purple-300 mb-4 flex items-center">
+                                        <span className="w-3 h-3 bg-purple-400 rounded-full mr-2" />
+                                        Estilos
+                                    </h3>
+                                    <div className="flex flex-wrap gap-4">
+                                        {["css3", "sass", "bootstrap", "tailwindcss"].map((tech) => (
+                                            <TechIcon key={tech} name={tech} />
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Back-end */}
+                                <div>
+                                    <h3 className="text-xl font-semibold text-pink-300 mb-4 flex items-center">
+                                        <span className="w-3 h-3 bg-pink-400 rounded-full mr-2" />
+                                        Back-end
+                                    </h3>
+                                    <div className="flex flex-wrap gap-4">
+                                        {["java", "php", "apachecordova", "nodejs", "express", "dotnet"].map((tech) => (
+                                            <TechIcon key={tech} name={tech} />
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Base de datos */}
+                                <div>
+                                    <h3 className="text-xl font-semibold text-yellow-300 mb-4 flex items-center">
+                                        <span className="w-3 h-3 bg-yellow-400 rounded-full mr-2" />
+                                        Base de datos
+                                    </h3>
+                                    <div className="flex flex-wrap gap-4">
+                                        {["firebase", "mysql", "microsoftsqlserver", "sqlite", "mongodb"].map((tech) => (
+                                            <TechIcon key={tech} name={tech} />
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Herramientas */}
+                                <div>
+                                    <h3 className="text-xl font-semibold text-green-300 mb-4 flex items-center">
+                                        <span className="w-3 h-3 bg-green-400 rounded-full mr-2" />
+                                        Herramientas
+                                    </h3>
+                                    <div className="flex flex-wrap gap-4">
+                                        {["android", "vscode", "postman", "git", "github", "azure", "vercel", "jest", "stripe"].map((tech) => (
+                                            <TechIcon key={tech} name={tech} />
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Tecnologías en práctica */}
+                                <div>
+                                    <h3 className="text-xl font-semibold text-orange-300 mb-4 flex items-center">
+                                        <span className="w-3 h-3 bg-orange-400 rounded-full mr-2" />
+                                        Tecnologías en práctica
+                                    </h3>
+                                    <div className="flex flex-wrap gap-4">
+                                        {["csharp", "python"].map((tech) => (
+                                            <TechIcon key={tech} name={tech} />
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Prácticas / metodologías */}
+                                <div className="pt-2 border-t border-white/10">
+                                    <p className="text-xs uppercase tracking-widest text-gray-400 mb-3 text-center">
+                                        Metodologías y prácticas
+                                    </p>
+                                    <div className="flex flex-wrap justify-center gap-3">
+                                        {["Scrum", "APIs RESTful", "CI/CD", "CS Facturación", "Testing (Jest)"].map((item) => (
+                                            <span
+                                                key={item}
+                                                className="px-3 py-1 rounded-full bg-white/10 border border-white/10 text-sm text-gray-200"
+                                            >
+                                                {item}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
                 </div>
-            </main>
-        </>
+            </div>
+        </main>
     );
 }
 
@@ -264,29 +348,40 @@ function TechIcon({ name }: { name: string }) {
         github: { url: "https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg", label: "GitHub" },
         azure: { url: "https://raw.githubusercontent.com/devicons/devicon/master/icons/azure/azure-original.svg", label: "Azure" },
         csharp: { url: "https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg", label: "C#" },
-        python: { url: "https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg", label: "Python" }
+        python: { url: "https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg", label: "Python" },
+        nextjs: { url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg", label: "Next.js" },
+        angular: { url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg", label: "Angular" },
+        reacthookform: { url: "https://cdn.simpleicons.org/reacthookform/EC5990", label: "React Hook Form" },
+        dotnet: { url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dot-net/dot-net-original.svg", label: ".NET 8" },
+        vercel: { url: "https://cdn.simpleicons.org/vercel/FFFFFF", label: "Vercel" },
+        jest: { url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jest/jest-plain.svg", label: "Jest" },
+        stripe: { url: "https://cdn.simpleicons.org/stripe/635BFF", label: "Stripe" },
     };
 
     const info = techInfo[name] || { url: "", label: name };
 
     return (
-        <a
-            href="#"
+        <div
             className="group relative"
+            role="img"
+            aria-label={info.label}
             title={info.label}
         >
             <div className="w-16 h-16 rounded-xl bg-gray-900/50 backdrop-blur-sm border border-white/10 flex items-center justify-center shadow-lg group-hover:shadow-2xl group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
                 <img
                     src={info.url}
                     alt={info.label}
+                    loading="lazy"
+                    decoding="async"
                     className="w-10 h-10 object-contain filter group-hover:brightness-125 transition-all duration-300"
                 />
             </div>
-            <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 bg-gray-900/90 px-3 py-1 rounded-full text-white text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap z-10">
+            <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 bg-gray-900/90 px-3 py-1 rounded-full text-white text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap z-10 pointer-events-none">
                 {info.label}
             </div>
-        </a>
+        </div>
     );
 }
 
 export default Home;
+export { calculateExperience };
