@@ -1,8 +1,8 @@
-// src/pages/BlogPost.tsx
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { collection, query, where, getDocs } from "firebase/firestore";
 import ReactMarkdown from "react-markdown";
+import { ArrowLeft } from "lucide-react";
 import { db } from "../../services/firebase";
 import { type BlogPost, toDateString } from "./types";
 
@@ -20,8 +20,8 @@ export default function BlogPostPage() {
             try {
                 const q = query(
                     collection(db, "posts"),
-                    where("slug", "==", slug),
                     where("published", "==", true),
+                    where("slug", "==", slug),
                 );
                 const snap = await getDocs(q);
                 if (!snap.empty) {
@@ -41,17 +41,31 @@ export default function BlogPostPage() {
     }
 
     if (!post) {
-        return <p className="text-white text-center py-20">Artículo no encontrado.</p>;
+        return (
+            <div className="min-h-screen bg-gray-900 flex flex-col items-center justify-center">
+                <p className="text-white text-xl mb-4">Artículo no encontrado.</p>
+                <Link to="/blog" className="text-cyan-400 hover:underline">Volver al blog</Link>
+            </div>
+        );
     }
 
     return (
         <main className="min-h-screen bg-gray-900 py-12 px-4">
             <article className="max-w-3xl mx-auto prose prose-invert prose-cyan">
-                <h1 className="text-4xl font-bold text-white">{post.title}</h1>
-                <p className="text-gray-400 text-sm">
-                    {post.authorName} · {toDateString(post.createdAt)} ·{" "}
-                    {post.readTimeMin} min
-                </p>
+                <Link to="/blog" className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 text-sm no-underline mb-8">
+                    <ArrowLeft className="w-4 h-4" /> Volver a los artículos
+                </Link>
+
+                <h1 className="text-4xl font-bold text-white mb-4">{post.title}</h1>
+
+                <div className="flex items-center gap-4 text-gray-400 text-sm mb-8 pb-8 border-b border-white/10">
+                    <span>Por {post.authorName}</span>
+                    <span>•</span>
+                    <span>{toDateString(post.createdAt)}</span>
+                    <span>•</span>
+                    <span>{post.readTimeMin} min de lectura</span>
+                </div>
+
                 <ReactMarkdown>{post.content}</ReactMarkdown>
             </article>
         </main>

@@ -1,4 +1,3 @@
-// src/pages/AdminBlog.tsx
 import { useEffect, useState } from "react";
 import MDEditor from "@uiw/react-md-editor";
 import {
@@ -13,6 +12,7 @@ import {
     query,
 } from "firebase/firestore";
 import { LogOut, Save, Trash2, Edit, Eye, EyeOff } from "lucide-react";
+// Ajustado a rutas reales
 import { db } from "../../services/firebase";
 import { useAdminAuth } from "../../hooks/useAdminAuth";
 import { type BlogPost, type BlogPostInput } from "./types";
@@ -38,14 +38,20 @@ export default function AdminBlog() {
     const [editingId, setEditingId] = useState<string | null>(null);
     const [saving, setSaving] = useState<boolean>(false);
 
+    // En tu admin.tsx, el useEffect de carga de datos debe ser así:
     useEffect(() => {
         if (!isAdmin) return;
+
+        // Al estar logueado como dueño, Firestore te permite traer todo (borradores + publicados)
+        // sin necesidad de poner el where de published.
         const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
-        return onSnapshot(q, (snap:any) => {
-            setPosts(
-                snap.docs.map((d:any) => ({ id: d.id, ...d.data() }) as BlogPost),
-            );
-        });
+        return onSnapshot(
+            q,
+            (snap) => {
+                setPosts(snap.docs.map((d) => ({ id: d.id, ...d.data() }) as BlogPost));
+            },
+            (err) => console.error("[AdminBlog] Error:", err)
+        );
     }, [isAdmin]);
 
     if (loading) {
@@ -155,12 +161,6 @@ export default function AdminBlog() {
                         <h1 className="text-2xl font-bold text-white">Panel de Blog</h1>
                         <p className="text-sm text-gray-400">{user?.email}</p>
                     </div>
-                    <button
-                        onClick={logout}
-                        className="flex items-center gap-2 text-red-400 hover:text-red-300"
-                    >
-                        <LogOut className="w-4 h-4" /> Salir
-                    </button>
                 </div>
 
                 <div className="grid lg:grid-cols-2 gap-6">
@@ -173,7 +173,7 @@ export default function AdminBlog() {
                             placeholder="Título"
                             value={draft.title}
                             onChange={(e) =>
-                                setDraft((d:any) => ({ ...d, title: e.target.value }))
+                                setDraft((d) => ({ ...d, title: e.target.value }))
                             }
                             className="w-full px-4 py-2 bg-gray-900/50 border border-white/10 rounded-lg text-white"
                         />
@@ -181,7 +181,7 @@ export default function AdminBlog() {
                             placeholder="Slug (opcional, se genera del título)"
                             value={draft.slug}
                             onChange={(e) =>
-                                setDraft((d:any) => ({ ...d, slug: e.target.value }))
+                                setDraft((d) => ({ ...d, slug: e.target.value }))
                             }
                             className="w-full px-4 py-2 bg-gray-900/50 border border-white/10 rounded-lg text-white text-sm"
                         />
@@ -189,7 +189,7 @@ export default function AdminBlog() {
                             placeholder="Resumen (excerpt)"
                             value={draft.excerpt}
                             onChange={(e) =>
-                                setDraft((d:any) => ({ ...d, excerpt: e.target.value }))
+                                setDraft((d) => ({ ...d, excerpt: e.target.value }))
                             }
                             rows={2}
                             className="w-full px-4 py-2 bg-gray-900/50 border border-white/10 rounded-lg text-white text-sm"
@@ -199,7 +199,7 @@ export default function AdminBlog() {
                                 placeholder="Categoría"
                                 value={draft.category}
                                 onChange={(e) =>
-                                    setDraft((d:any) => ({ ...d, category: e.target.value }))
+                                    setDraft((d) => ({ ...d, category: e.target.value }))
                                 }
                                 className="px-4 py-2 bg-gray-900/50 border border-white/10 rounded-lg text-white text-sm"
                             />
@@ -207,7 +207,7 @@ export default function AdminBlog() {
                                 placeholder="Tags (separados por coma)"
                                 value={draft.tags.join(", ")}
                                 onChange={(e) =>
-                                    setDraft((d:any) => ({
+                                    setDraft((d) => ({
                                         ...d,
                                         tags: e.target.value
                                             .split(",")
@@ -222,7 +222,7 @@ export default function AdminBlog() {
                             placeholder="URL de imagen de portada"
                             value={draft.coverImageUrl}
                             onChange={(e) =>
-                                setDraft((d:any) => ({ ...d, coverImageUrl: e.target.value }))
+                                setDraft((d) => ({ ...d, coverImageUrl: e.target.value }))
                             }
                             className="w-full px-4 py-2 bg-gray-900/50 border border-white/10 rounded-lg text-white text-sm"
                         />
@@ -231,7 +231,7 @@ export default function AdminBlog() {
                             <MDEditor
                                 value={draft.content}
                                 onChange={(v) =>
-                                    setDraft((d:any) => ({ ...d, content: v ?? "" }))
+                                    setDraft((d) => ({ ...d, content: v ?? "" }))
                                 }
                                 height={400}
                             />
@@ -243,7 +243,7 @@ export default function AdminBlog() {
                                     type="checkbox"
                                     checked={draft.published}
                                     onChange={(e) =>
-                                        setDraft((d:any) => ({
+                                        setDraft((d) => ({
                                             ...d,
                                             published: e.target.checked,
                                         }))

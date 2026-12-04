@@ -3,8 +3,11 @@ import './services/firebase.js'
 import './theme/index.css'
 import App from './app'
 import { BrowserRouter } from 'react-router-dom'
+import { AuthProvider } from './context/AuthContext.js'
 ReactDOM.createRoot(document.getElementById('root')! as HTMLElement).render(
   <BrowserRouter>
-    <App />
+    <AuthProvider>
+      <App />
+    </AuthProvider>
   </BrowserRouter>,
 )

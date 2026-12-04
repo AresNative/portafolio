@@ -1,7 +1,6 @@
-// src/types/blog.ts
 import type { Timestamp, FieldValue } from "firebase/firestore";
 
-/** Lectura: lo que devuelve Firestore */
+/** Documento leído desde Firestore */
 export interface BlogPost {
   id: string;
   title: string;
@@ -19,29 +18,25 @@ export interface BlogPost {
   readTimeMin: number;
 }
 
-/** Escritura: campos editables (sin id ni timestamps auto) */
+/** Campos editables al crear/actualizar */
 export type BlogPostInput = Omit<BlogPost, "id" | "createdAt" | "updatedAt">;
 
-/** Helper para formatear un Timestamp de Firestore de forma segura */
-export function toDateString(
-  value: Timestamp | FieldValue | undefined,
-  locale = "es-ES",
-): string {
-  if (!value) return "—";
-  // FieldValue (serverTimestamp pendiente) no tiene toDate
-  if (typeof (value as Timestamp).toDate === "function") {
-    return (value as Timestamp).toDate().toLocaleDateString(locale, {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-  }
-  return "—";
-}
-
-/** Tipo guard para saber si ya se resolvió un serverTimestamp */
+/** Guard: saber si un Timestamp ya se resolvió */
 export function isTimestamp(
   v: Timestamp | FieldValue | undefined,
 ): v is Timestamp {
   return !!v && typeof (v as Timestamp).toDate === "function";
+}
+
+/** Formatear un Timestamp de Firestore de forma segura */
+export function toDateString(
+  value: Timestamp | FieldValue | undefined,
+  locale = "es-ES",
+): string {
+  if (!isTimestamp(value)) return "—";
+  return value.toDate().toLocaleDateString(locale, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 }

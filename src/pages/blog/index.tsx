@@ -1,14 +1,15 @@
-// src/pages/Blog.tsx
 import { useEffect, useState } from "react";
-import { collection, query, where, orderBy, getDocs } from "firebase/firestore";
-import { Calendar, User, Clock, Search, BookOpen } from "lucide-react";
+import { collection, getDocs, query, where } from "firebase/firestore";
+import { Calendar, User, Clock, Search, BookOpen, AlertCircle } from "lucide-react";
 import { Link } from "react-router-dom";
+// Ajustado a rutas reales
 import { db } from "../../services/firebase";
-import { type BlogPost, toDateString } from "./types";
+import { type BlogPost, toDateString, isTimestamp } from "./types";
 
 export default function Blog() {
     const [posts, setPosts] = useState<BlogPost[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
     const [search, setSearch] = useState<string>("");
     const [category, setCategory] = useState<string>("all");
 
@@ -16,20 +17,31 @@ export default function Blog() {
         let cancelled = false;
         (async () => {
             try {
+                // ⚠️ ESTE WHERE ES OBLIGATORIO PARA QUE FIRESTORE NO DE PERMISSION-DENIED
                 const q = query(
                     collection(db, "posts"),
                     where("published", "==", true),
-                    orderBy("createdAt", "desc"),
                 );
                 const snap = await getDocs(q);
-                if (cancelled) return;
-                setPosts(
-                    snap.docs.map(
-                        (d) => ({ id: d.id, ...d.data() }) as BlogPost,
-                    ),
-                );
+
+                const all = snap.docs
+                    .map((d) => ({ id: d.id, ...d.data() }) as BlogPost)
+                    .sort((a, b) => {
+                        const ta = isTimestamp(a.createdAt) ? a.createdAt.toMillis() : 0;
+                        const tb = isTimestamp(b.createdAt) ? b.createdAt.toMillis() : 0;
+                        return tb - ta;
+                    });
+
+                if (!cancelled) {
+                    setPosts(all);
+                    setError(null);
+                }
             } catch (e) {
                 console.error("[Blog] Error cargando posts:", e);
+                if (!cancelled) {
+                    const msg = e instanceof Error ? e.message : String(e);
+                    setError(msg);
+                }
             } finally {
                 if (!cancelled) setLoading(false);
             }
@@ -39,7 +51,6 @@ export default function Blog() {
         };
     }, []);
 
-    // Array.from en vez de spread (compatible con cualquier tsconfig)
     const categories: string[] = Array.from(
         new Set<string>(["all", ...posts.map((p) => p.category)]),
     );
@@ -68,6 +79,18 @@ export default function Blog() {
                         Experiencias, aprendizajes y reflexiones sobre desarrollo web y tecnología.
                     </p>
                 </header>
+
+                {error && (
+                    <div className="mb-6 flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
+                        <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
+                        <div>
+                            <p className="text-red-300 font-medium">Error cargando posts</p>
+                            <p className="text-red-200/80 text-sm font-mono mt-1 break-all">
+                                {error}
+                            </p>
+                        </div>
+                    </div>
+                )}
 
                 <div className="mb-8 flex flex-col md:flex-row gap-4">
                     <div className="flex-1 relative">
@@ -101,14 +124,24 @@ export default function Blog() {
                 ) : filtered.length === 0 ? (
                     <div className="text-center py-20">
                         <BookOpen className="w-16 h-16 text-gray-600 mx-auto mb-4" />
-                        <p className="text-gray-400">Aún no hay artículos publicados.</p>
+                        <p className="text-gray-400">
+                            {posts.length === 0
+                                ? "No hay artículos publicados todavía."
+                                : "Ningún artículo coincide con tu búsqueda."}
+                        </p>
                         {posts.length === 0 && (
-                            <Link
-                                to="/admin"
-                                className="inline-block mt-4 px-4 py-2 bg-cyan-500 text-white rounded-lg text-sm"
-                            >
-                                Publicar el primero
-                            </Link>
+                            <div className="mt-4 space-y-2">
+                                <p className="text-gray-500 text-sm">
+                                    Si ya creaste posts, verifica que estén marcados como
+                                    "Publicado" en el panel.
+                                </p>
+                                <Link
+                                    to="/admin"
+                                    className="inline-block px-4 py-2 bg-cyan-500 text-white rounded-lg text-sm"
+                                >
+                                    Ir al panel de administración
+                                </Link>
+                            </div>
                         )}
                     </div>
                 ) : (

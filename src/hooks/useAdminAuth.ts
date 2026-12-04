@@ -1,4 +1,3 @@
-// src/hooks/useAdminAuth.ts
 import { useEffect, useState } from "react";
 import {
   onAuthStateChanged,
@@ -6,6 +5,7 @@ import {
   signOut,
   type User,
 } from "firebase/auth";
+// Ajustado a la ruta real: ../services/firebase
 import { auth, googleProvider } from "../services/firebase";
 
 const ADMIN_EMAIL: string = import.meta.env.VITE_APP_ADMIN_EMAIL ?? "";
