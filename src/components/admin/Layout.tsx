@@ -1,10 +1,10 @@
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
-import { FileText, Code2, ArrowLeft, LogOut } from "lucide-react";
+import { FileText, Code2, ArrowLeft } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useEffect } from "react";
 
 export default function AdminLayout() {
-    const { isAdmin, loading, logout } = useAuth();
+    const { isAdmin, loading } = useAuth();
     const navigate = useNavigate();
 
     // Protección de ruta

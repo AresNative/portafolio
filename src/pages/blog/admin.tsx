@@ -11,7 +11,7 @@ import {
     orderBy,
     query,
 } from "firebase/firestore";
-import { LogOut, Save, Trash2, Edit, Eye, EyeOff } from "lucide-react";
+import { Save, Trash2, Edit, Eye, EyeOff } from "lucide-react";
 // Ajustado a rutas reales
 import { db } from "../../services/firebase";
 import { useAdminAuth } from "../../hooks/useAdminAuth";
@@ -32,7 +32,7 @@ const EMPTY: BlogPostInput = {
 };
 
 export default function AdminBlog() {
-    const { user, loading, error, login, logout, isAdmin } = useAdminAuth();
+    const { user, loading, error, login, isAdmin } = useAdminAuth();
     const [posts, setPosts] = useState<BlogPost[]>([]);
     const [draft, setDraft] = useState<BlogPostInput>(EMPTY);
     const [editingId, setEditingId] = useState<string | null>(null);

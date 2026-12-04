@@ -1,6 +1,6 @@
 import { Menu, X, Home, Briefcase, GraduationCap, Code, BookOpen, LogIn, LogOut, LayoutDashboard } from 'lucide-react';
 import { useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext'; // Ajusta la ruta según tu estructura
 
 function Nav() {
