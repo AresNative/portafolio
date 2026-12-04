@@ -1,548 +1,594 @@
 import { useState } from "react";
-import { Download, Calendar, Code, Briefcase, ChevronDown, Award, Clock, MapPin } from "lucide-react";
+import {
+    Download, Calendar, Code, Briefcase, ChevronDown, Award,
+    Clock, MapPin, ExternalLink, GraduationCap, Trophy,
+} from "lucide-react";
 import { calculateExperience } from "../home";
 
-interface ExperienceCardProps {
+// --- Config compartida (mantener en sync con Home) ---
+const CAREER_START = new Date(2019, 2, 1); // marzo 2019 (primer empleo — CV)
+const CV_PATH = "./documents/cve.pdf";
+const YEARS_OF_EXPERIENCE = calculateExperience(CAREER_START);
+
+// ---------- Tipos ----------
+type ExpType = "full-time" | "contract" | "academic";
+
+interface ExperienceItem {
     title: string;
-    company: string;
     position: string;
     period: string;
-    duration?: string;
-    location?: string;
+    duration: string;
+    location: string;
     description: string;
-    technologies?: string[];
-    achievements?: string[];
-    document?: string;
-    downloadUri?: string;
-    download?: string;
-    type?: 'full-time' | 'contract' | 'internship';
+    technologies: string[];
+    achievements: string[];
+    links?: { label: string; url: string }[];
+    recommendation?: { label: string; url: string };
+    type: ExpType;
+    current?: boolean;
 }
 
-function ExperienceCard({
-    title,
-    company,
-    position,
-    period,
-    duration,
-    location,
-    description,
-    technologies = [],
-    achievements = [],
-    document,
-    downloadUri,
-    download,
-    type = 'full-time'
-}: ExperienceCardProps) {
-    const [isExpanded, setIsExpanded] = useState(false);
+// ---------- Datos (alineados con el CV) ----------
+const EXPERIENCES: ExperienceItem[] = [
+    {
+        title: "Freelance",
+        position: "Desarrollador Full-Stack Independiente",
+        period: "Octubre 2026 – Actualidad",
+        duration: "En curso",
+        location: "Ensenada, B.C. · Remoto",
+        description:
+            "Desarrollo de aplicaciones web e interfaces con React, TypeScript y Tailwind CSS. Integración de APIs RESTful con soporte offline y múltiples servicios como STRIPE y CS Facturación. Auditorías de código y optimización de sistemas en React, .NET 8 y SQL Server.",
+        technologies: [
+            "React", "TypeScript", ".NET 8", "SQL Server", "Redux",
+            "React Hook Form", "Tailwind CSS", "Vercel", "Firebase", "Stripe",
+        ],
+        achievements: [
+            "−67 % en tiempo de espera para facturación y entrega de productos",
+            "Implementación de Redux y React Hook Form en flujos críticos",
+            "+30 % de rendimiento general tras auditoría y optimización",
+        ],
+        links: [{ label: "Ver sitio", url: "https://sjia-xi-lovat.vercel.app/" }],
+        type: "contract",
+        current: true,
+    },
+    {
+        title: "Mercado Liz",
+        position: "Full-Stack Developer",
+        period: "Octubre 2024 – Octubre 2026",
+        duration: "2 años",
+        location: "Ensenada, B.C.",
+        description:
+            "Arquitectura y desarrollo del ecosistema digital interno. Migración de sistemas heredados hacia tecnologías modernas y gestión de bases de datos SQL Server.",
+        technologies: [
+            "React", ".NET 8", "TypeScript", "SQL Server", "Ionic",
+            "Node.js", "Python", "Vercel", "Firebase",
+        ],
+        achievements: [
+            "+25 % en eficiencia operativa y ventas digitales",
+            "Sistema de monitoreo en tiempo real de ventas, compras e inventarios (.NET 8 + React)",
+            "App móvil Pickup Liz publicada en Google Play (Ionic + React + .NET 8)",
+        ],
+        links: [
+            { label: "mercadosliz.com", url: "https://mercadosliz.com" },
+            { label: "Pick Up", url: "https://pick-up.mercadosliz.com/" },
+            { label: "Admin", url: "https://admin.mercadosliz.com" },
+        ],
+        type: "full-time",
+    },
+    {
+        title: "DevClimbers",
+        position: "Front-End Developer",
+        period: "Octubre 2023 – Julio 2024",
+        duration: "10 meses",
+        location: "Ensenada, B.C.",
+        description:
+            "Desarrollo de interfaces UI reutilizables con React y TypeScript. Implementación de capas de seguridad en cliente para una plataforma de subastas online.",
+        technologies: ["React", "TypeScript", "Next.js", "Scrum"],
+        achievements: [
+            "0 incidencias críticas en producción durante el lanzamiento",
+            "−20 % en tiempo de desarrollo por estandarización de componentes",
+        ],
+        links: [
+            { label: "devclimbers.com", url: "https://devclimbers.com" },
+            { label: "ctauctions.com", url: "https://www.ctauctions.com/" },
+        ],
+        type: "full-time",
+    },
+    {
+        title: "Lennken Group",
+        position: "Mobile Developer",
+        period: "Agosto 2021 – Mayo 2023",
+        duration: "1 año 9 meses",
+        location: "Ciudad de México · Remoto",
+        description:
+            "Desarrollo de apps híbridas con Ionic, React y TypeScript. Integración de APIs RESTful con soporte offline para la app eXuryev.",
+        technologies: ["Ionic", "React", "TypeScript", "Redux", "React Hook Form"],
+        achievements: [
+            "−40 % en costos de desarrollo móvil (iOS + Android simultáneo)",
+            "Implementación de Redux y React Hook Form en flujos críticos",
+        ],
+        links: [{ label: "lennken.com", url: "https://lennken.com" }],
+        recommendation: {
+            label: "Recomendación",
+            url: "./documents/carta_de_recomendacion_lennkengroup.pdf",
+        },
+        type: "full-time",
+    },
+    {
+        title: "Momoxpam",
+        position: "Mobile Developer",
+        period: "Abril 2021 – Julio 2021",
+        duration: "4 meses",
+        location: "Ensenada, B.C. · Remoto",
+        description:
+            "Desarrollo de aplicación móvil híbrida con Ionic y React para venta y gestión de productos en una farmacia.",
+        technologies: ["Ionic", "Angular", "TypeScript", "Firebase", "MongoDB"],
+        achievements: [
+            "+30 % en eficiencia operativa del negocio",
+        ],
+        type: "contract",
+    },
+    {
+        title: "Factory 1",
+        position: "Jr. Web Developer",
+        period: "Marzo 2019 – Diciembre 2020",
+        duration: "1 año 10 meses",
+        location: "Ensenada, B.C.",
+        description:
+            "Desarrollo de módulos internos para control de calidad y diseño de bases de datos SQL Server para reportes.",
+        technologies: ["PHP", "MySQL", "SQL Server"],
+        achievements: [
+            "−50 % en tiempo de procesamiento de datos",
+            "Ahorro de 10 h/semana con automatización de documentos PDF y Excel",
+            "Aplicación rigurosa de principios SOLID y POO",
+        ],
+        links: [{ label: "factory1fq.com", url: "https://factory1fq.com/" }],
+        recommendation: {
+            label: "Recomendación",
+            url: "./documents/carta_de_recomendacion_factory.pdf",
+        },
+        type: "full-time",
+    },
+];
 
-    const typeConfig = {
-        'full-time': {
-            label: 'Tiempo Completo',
-            color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 border-blue-200 dark:border-blue-700'
-        },
-        'contract': {
-            label: 'Contrato',
-            color: 'bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 border-purple-200 dark:border-purple-700'
-        },
-        'internship': {
-            label: 'Prácticas',
-            color: 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 border-green-200 dark:border-green-700'
-        }
-    };
+const FORMATION = [
+    {
+        title: "Carrera Técnica en Programación",
+        school: "CECyTE B.C. — Ensenada",
+        period: "2017 – 2020",
+        note: "Título obtenido",
+    },
+];
+
+const AWARDS = [
+    {
+        title: "2° lugar — Concurso Estatal de Programación",
+        context: "CECyTE B.C.",
+        description:
+            "Sistema checador autónomo para estudiantes y profesores con notificaciones SMS a padres y gestión de asistencia.",
+        year: "2020",
+    },
+];
+
+// ---------- Configuración de badges por tipo ----------
+const TYPE_CONFIG: Record<ExpType, { label: string; color: string }> = {
+    "full-time": {
+        label: "Tiempo completo",
+        color: "bg-blue-500/20 text-blue-300 border-blue-400/30",
+    },
+    contract: {
+        label: "Contrato",
+        color: "bg-purple-500/20 text-purple-300 border-purple-400/30",
+    },
+    academic: {
+        label: "Académico",
+        color: "bg-amber-500/20 text-amber-300 border-amber-400/30",
+    },
+};
+
+// ---------- Card ----------
+function ExperienceCard({ exp }: { exp: ExperienceItem }) {
+    const [isExpanded, setIsExpanded] = useState(false);
+    const [showAllTech, setShowAllTech] = useState(false);
+
+    const visibleTech = showAllTech ? exp.technologies : exp.technologies.slice(0, 5);
+    const hasMoreTech = exp.technologies.length > 5;
 
     return (
         <div className="group relative">
-            {/* Timeline connector */}
-            <div className="absolute left-0 top-6 bottom-6 w-0.5 bg-gradient-to-b from-gray-300 to-gray-300 dark:from-gray-600 dark:to-gray-600 group-last:from-gray-300 group-last:to-transparent dark:group-last:from-gray-600 dark:group-last:to-transparent ml-6"></div>
+            {/* Conector timeline */}
+            <div className="absolute left-0 top-8 bottom-8 w-0.5 ml-6 bg-gradient-to-b from-cyan-400/40 via-purple-400/40 to-transparent" />
 
-            {/* Timeline dot */}
-            <div className="absolute left-4 top-6 w-4 h-4 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 shadow-lg ring-4 ring-white dark:ring-gray-900 z-10"></div>
+            {/* Punto timeline */}
+            <div
+                className={`absolute left-4 top-8 w-4 h-4 rounded-full ring-4 ring-gray-900 z-10 ${exp.current
+                        ? "bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.8)] animate-pulse"
+                        : "bg-gradient-to-r from-cyan-400 to-purple-500"
+                    }`}
+            />
 
-            <div className="ml-12 bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:border-blue-300 dark:hover:border-blue-700">
+            <div className="ml-12 bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-cyan-400/30 hover:shadow-2xl transition-all duration-300">
                 {/* Header */}
                 <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-4">
                     <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
-                            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center flex-shrink-0">
                                 <Briefcase className="w-5 h-5 text-white" />
                             </div>
-                            <div>
-                                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                                    {title}
+                            <div className="min-w-0">
+                                <h3 className="text-xl font-bold text-white truncate">
+                                    {exp.title}
                                 </h3>
-                                <p className="text-sm text-gray-600 dark:text-gray-400">{company}</p>
+                                <p className="text-sm text-gray-400">{exp.position}</p>
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-3 mb-3">
-                            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">
-                                {position}
-                            </div>
-                            <span className={`text-xs px-2 py-1 rounded-full border ${typeConfig[type].color}`}>
-                                {typeConfig[type].label}
+                        <div className="flex flex-wrap items-center gap-2">
+                            <span
+                                className={`text-xs px-2 py-1 rounded-full border ${TYPE_CONFIG[exp.type].color}`}
+                            >
+                                {TYPE_CONFIG[exp.type].label}
                             </span>
+                            {exp.current && (
+                                <span className="inline-flex items-center gap-1 px-2 py-1 bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-medium rounded-full">
+                                    <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full" />
+                                    Actual
+                                </span>
+                            )}
                         </div>
                     </div>
 
-                    {/* Period & Location */}
-                    <div className="flex flex-col items-start lg:items-end gap-2">
-                        <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-                            <Calendar className="w-4 h-4" />
-                            <span className="font-medium">{period}</span>
+                    {/* Metadata */}
+                    <div className="flex flex-col items-start lg:items-end gap-1.5 text-sm flex-shrink-0">
+                        <div className="flex items-center gap-2 text-gray-200">
+                            <Calendar className="w-4 h-4 text-cyan-400" />
+                            <span className="font-medium">{exp.period}</span>
                         </div>
-                        {duration && (
-                            <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-                                <Clock className="w-4 h-4" />
-                                <span>{duration}</span>
-                            </div>
-                        )}
-                        {location && (
-                            <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-                                <MapPin className="w-4 h-4" />
-                                <span>{location}</span>
-                            </div>
-                        )}
+                        <div className="flex items-center gap-2 text-gray-400">
+                            <Clock className="w-4 h-4" />
+                            <span>{exp.duration}</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-gray-400">
+                            <MapPin className="w-4 h-4" />
+                            <span>{exp.location}</span>
+                        </div>
                     </div>
                 </div>
 
                 {/* Description */}
-                <div className={`prose prose-sm dark:prose-invert max-w-none mb-4 transition-all duration-300 ${isExpanded ? '' : 'line-clamp-3'}`}>
-                    <p className="text-gray-700 dark:text-gray-300">
-                        {description}
-                    </p>
-                </div>
+                <p
+                    className={`text-gray-300 leading-relaxed mb-4 ${isExpanded ? "" : "line-clamp-2"
+                        }`}
+                >
+                    {exp.description}
+                </p>
 
-                {/* Technologies & Achievements Row */}
+                {/* Tech + Achievements */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-                    {/* Technologies */}
-                    {technologies.length > 0 && (
-                        <div>
-                            <h5 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-1">
-                                <Code className="w-4 h-4" />
-                                Tecnologías
-                            </h5>
-                            <div className="flex flex-wrap gap-1.5">
-                                {technologies.slice(0, 4).map((tech, index) => (
-                                    <span
-                                        key={index}
-                                        className="px-2 py-1 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded text-xs font-medium"
-                                    >
-                                        {tech}
-                                    </span>
-                                ))}
-                                {technologies.length > 4 && (
-                                    <span className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded text-xs font-medium">
-                                        +{technologies.length - 4}
-                                    </span>
-                                )}
-                            </div>
+                    <div>
+                        <h5 className="text-xs font-semibold text-cyan-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <Code className="w-3.5 h-3.5" />
+                            Tecnologías
+                        </h5>
+                        <div className="flex flex-wrap gap-1.5">
+                            {visibleTech.map((tech) => (
+                                <span
+                                    key={tech}
+                                    className="px-2 py-1 bg-white/5 border border-white/10 text-gray-200 rounded text-xs"
+                                >
+                                    {tech}
+                                </span>
+                            ))}
+                            {hasMoreTech && (
+                                <button
+                                    onClick={() => setShowAllTech(!showAllTech)}
+                                    className="px-2 py-1 bg-white/5 border border-white/10 text-cyan-300 hover:text-cyan-200 rounded text-xs font-medium transition"
+                                >
+                                    {showAllTech ? "Ver menos" : `+${exp.technologies.length - 5}`}
+                                </button>
+                            )}
                         </div>
-                    )}
-
-                    {/* Achievements */}
-                    {achievements.length > 0 && (
-                        <div>
-                            <h5 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-1">
-                                <Award className="w-4 h-4" />
-                                Logros
-                            </h5>
-                            <div className="space-y-1">
-                                {achievements.slice(0, 2).map((achievement, index) => (
-                                    <div key={index} className="flex items-start gap-2">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-green-500 mt-1.5 flex-shrink-0"></div>
-                                        <span className="text-xs text-gray-600 dark:text-gray-400">{achievement}</span>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-                </div>
-
-                {/* Bottom Actions */}
-                <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-700">
-                    <div className="flex items-center gap-4">
-                        {/* Expand button */}
-                        {description.length > 200 && (
-                            <button
-                                onClick={() => setIsExpanded(!isExpanded)}
-                                className="text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium flex items-center gap-1"
-                            >
-                                {isExpanded ? "Ver menos" : "Ver más detalles"}
-                                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
-                            </button>
-                        )}
                     </div>
 
-                    {/* Download Link */}
-                    {downloadUri && (
-                        <a
-                            href={downloadUri}
-                            download={download}
-                            className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-lg hover:from-green-600 hover:to-emerald-700 transition-all duration-300 shadow-sm hover:shadow-md text-sm"
-                        >
-                            <Download className="w-4 h-4" />
-                            {document}
-                        </a>
-                    )}
+                    <div>
+                        <h5 className="text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <Award className="w-3.5 h-3.5" />
+                            Logros
+                        </h5>
+                        <div className="space-y-1">
+                            {exp.achievements.map((a) => (
+                                <div key={a} className="flex items-start gap-2">
+                                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 flex-shrink-0" />
+                                    <span className="text-xs text-gray-300">{a}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+
+                {/* Footer */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+                    <button
+                        onClick={() => setIsExpanded(!isExpanded)}
+                        className="text-sm text-cyan-400 hover:text-cyan-300 font-medium flex items-center gap-1 transition"
+                        aria-expanded={isExpanded}
+                    >
+                        {isExpanded ? "Ver menos" : "Ver más detalles"}
+                        <ChevronDown
+                            className={`w-4 h-4 transition-transform ${isExpanded ? "rotate-180" : ""
+                                }`}
+                        />
+                    </button>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                        {exp.links?.map((link) => (
+                            <a
+                                key={link.url}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-xs font-medium text-gray-200 transition"
+                            >
+                                <ExternalLink className="w-3.5 h-3.5" />
+                                {link.label}
+                            </a>
+                        ))}
+                        {exp.recommendation && (
+                            <a
+                                href={exp.recommendation.url}
+                                download
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 rounded-lg text-xs font-medium text-emerald-300 transition"
+                            >
+                                <Download className="w-3.5 h-3.5" />
+                                {exp.recommendation.label}
+                            </a>
+                        )}
+                    </div>
                 </div>
             </div>
         </div>
     );
 }
 
+// ---------- Vista principal ----------
 function Experience() {
-
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <main className="min-h-screen bg-gradient-to-br from-gray-900 to-black py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-                {/* Header Section */}
-                <div className="mb-12">
-                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+                {/* Header */}
+                <header className="mb-12">
+                    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
                         <div>
-                            <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-3">
-                                Experiencia <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Profesional</span>
+                            <h1 className="text-3xl lg:text-4xl font-bold text-white mb-3">
+                                Experiencia{" "}
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
+                                    Profesional
+                                </span>
                             </h1>
-                            <p className="text-gray-600 dark:text-gray-400 text-lg">
-                                {new Date().getFullYear() - 2019}+ años transformando ideas en soluciones digitales innovadoras
+                            <p className="text-gray-400 text-lg">
+                                +{YEARS_OF_EXPERIENCE} años transformando ideas en soluciones digitales
                             </p>
                         </div>
 
-                        {/* Stats Summary */}
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                            <div className="bg-white dark:bg-gray-800 rounded-xl p-4 text-center border border-gray-200 dark:border-gray-700">
-                                <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{calculateExperience(new Date(2019, 2, 1))}+</div>
-                                <div className="text-sm text-gray-600 dark:text-gray-400">Años</div>
-                            </div>
-                            <div className="bg-white dark:bg-gray-800 rounded-xl p-4 text-center border border-gray-200 dark:border-gray-700">
-                                <div className="text-2xl font-bold text-green-600 dark:text-green-400">6</div>
-                                <div className="text-sm text-gray-600 dark:text-gray-400">Puestos</div>
-                            </div>
-                            <div className="bg-white dark:bg-gray-800 rounded-xl p-4 text-center border border-gray-200 dark:border-gray-700">
-                                <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">15+</div>
-                                <div className="text-sm text-gray-600 dark:text-gray-400">Tecnologías</div>
-                            </div>
-                            <div className="bg-white dark:bg-gray-800 rounded-xl p-4 text-center border border-gray-200 dark:border-gray-700">
-                                <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">10+</div>
-                                <div className="text-sm text-gray-600 dark:text-gray-400">Proyectos</div>
-                            </div>
+                            {[
+                                { value: `+${YEARS_OF_EXPERIENCE}`, label: "Años", color: "text-cyan-300" },
+                                { value: "6", label: "Posiciones", color: "text-purple-300" },
+                                { value: "25+", label: "Tecnologías", color: "text-pink-300" },
+                                { value: "3", label: "Reconocimientos", color: "text-emerald-300" },
+                            ].map((s) => (
+                                <div
+                                    key={s.label}
+                                    className="bg-gray-800/50 backdrop-blur-sm rounded-xl p-4 text-center border border-white/10"
+                                >
+                                    <div className={`text-2xl font-bold ${s.color}`}>{s.value}</div>
+                                    <div className="text-xs text-gray-400 uppercase tracking-wider mt-1">
+                                        {s.label}
+                                    </div>
+                                </div>
+                            ))}
                         </div>
                     </div>
+                </header>
 
-                </div>
-
-                {/* Experience Timeline & Sidebar */}
+                {/* Timeline + Sidebar */}
                 <div className="flex flex-col lg:flex-row gap-8">
-                    {/* Main Timeline */}
                     <div className="lg:w-2/3">
                         <div className="space-y-6">
-                            {/* Mercados Mejia */}
-                            <ExperienceCard
-                                title="Mercados Mejia"
-                                company=""
-                                position="Fullstack Developer"
-                                period={`Octubre 2024 – ${new Date().toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}`}
-                                duration={`${Math.floor((new Date().getTime() - new Date(2024, 9, 1).getTime()) / (1000 * 60 * 60 * 24 * 30))} meses`}
-                                location="Presencial - Valle de Guadalupe, México"
-                                type="full-time"
-                                description="Me encarge de desarrollar y mantener la plataforma web de comercio electrónico de la empresa, implementando nuevas funcionalidades y optimizando el rendimiento del sitio para mejorar la experiencia del usuario y aumentar las conversiones."
-                                technologies={["NextJs", "Ionic", "React", "TypeScript", "Tailwind CSS", "Git", "Vercel", "Firebase"]}
-                                achievements={[
-                                    "Creación de secciones nuevas desde cero",
-                                    "Implementación de nuevas tecnologías modernas",
-                                    "Secciones ajustadas para el funcionamiento en tiempo real",
-                                ]}
-                            />
-                            {/* DevClimbers */}
-                            <ExperienceCard
-                                title="DevClimbers"
-                                company=""
-                                position="Mid. Frontend/Mobile Developer"
-                                period="Octubre 2023 – Julio 2024"
-                                duration="10 meses"
-                                location="Remoto"
-                                type="full-time"
-                                description="Junto a un equipo de desarrollo nos encargamos de ralizar un sistema totalmente a medida de subastas online para un cliente en Estados Unidos. Mi rol principal fue el desarrollo de la plataforma web totalmente responsive para múltiples dispositivos."
-                                technologies={["NextJs", "JavaScript", "CSS Modules", "Git", "Azure DevOps"]}
-                                achievements={[
-                                    "Creacion de secciones nuevas desde cero",
-                                    "Implementación de mejoras de rendimiento",
-                                    "Implementacion de tecnologías modernas",
-                                    "Secciones ajustadas para el funcionamiento en tiempo real"
-                                ]}
-                                document="Recomendación del equipo"
-                                download="recomendacion_lennkengroup.pdf"
-                                downloadUri="https://www.linkedin.com/in/juan-jos%C3%A9-eusebi-rodriguez-a6aaa8278/"
-                            />
-                            {/* Lennken Group */}
-                            <ExperienceCard
-                                title="Lennken Group"
-                                company=""
-                                position="Jr. Mobile Developer"
-                                period="Agosto 2021 – Mayo 2023"
-                                duration="1 año 10 meses"
-                                location="Remoto"
-                                type="full-time"
-                                description="Junto a un equipo de desarrollo me encargué de adaptar y actualizar aplicaciones para dispositivos modernos, implementando nuevas funcionalidades y mejorando la experiencia de usuario en múltiples plataformas móviles mediante el uso de tecnologías híbridas y nativas."
-                                technologies={["Ionic", "Cordova", "React", "TypeScript", "Firebase", "Git", "Azure DevOps"]}
-                                achievements={[
-                                    "Reducción del 40% en tiempo de carga de aplicaciones",
-                                    "Implementación exitosa de 15+ nuevas funcionalidades",
-                                ]}
-                                document="Carta de Recomendación"
-                                download="recomendacion_lennkengroup.pdf"
-                                downloadUri="./documents/carta_de_recomendacion_lennkengroup.pdf"
-                            />
-
-                            {/* Momoxpam */}
-                            <ExperienceCard
-                                title="Momoxpam"
-                                company="Startup Farmacéutica"
-                                position="Sr. Mobile Developer"
-                                period="Abril 2021 – Julio 2021"
-                                duration="4 meses"
-                                location="Remoto"
-                                type="contract"
-                                description="Desarrollé una aplicación que permitía el registro de inventario de medicamentos y facilitaba a los clientes realizar pedidos a domicilio. Lideré el desarrollo completo del frontend y coordiné la integración con APIs de backend para procesamiento de pagos y gestión de inventario."
-                                technologies={["Ionic", "Redux", "Node.js", "Firebase"]}
-                                achievements={[
-                                    "Lanzamiento de aplicación en 3 meses desde cero",
-                                    "Sistema de inventario en tiempo real",
-                                    "Integración con pasarelas de pago",
-                                    "App Store rating de 4.8/5"
-                                ]}
-                            />
-
-                            {/* Factory 1 */}
-                            <ExperienceCard
-                                title="Factory 1"
-                                company="Consultoría Tecnológica"
-                                position="Jr. Web Developer"
-                                period="Marzo 2019 – Diciembre 2020"
-                                duration="1 año 10 meses"
-                                location="Presencial"
-                                type="full-time"
-                                description="Me responsabilicé por el desarrollo de módulos para el control de calidad, la generación de informes de rendimiento y errores, así como la implementación de sistemas de registro y autenticación seguros para múltiples clientes empresariales."
-                                technologies={["JavaScript", "PHP", "MySQL", "HTML/CSS", "Bootstrap", "REST APIs"]}
-                                achievements={[
-                                    "Desarrollo de 8+ módulos de control de calidad",
-                                    "Automatización de reportes que ahorró 20 horas/semana",
-                                    "Implementación de sistema de login seguro",
-                                    "Soporte a 50+ usuarios concurrentes"
-                                ]}
-                                document="Carta de Recomendación"
-                                download="recomendacion_factory1.pdf"
-                                downloadUri="./documents/carta_de_recomendacion_factory.pdf"
-                            />
-
-                            {/* CECyTE */}
-                            <ExperienceCard
-                                title="CECyTE"
-                                company="Concurso Estatal"
-                                position="Java Developer"
-                                period="Proyecto Académico"
-                                duration="4 meses"
-                                location="Hidalgo, México"
-                                type="internship"
-                                description="Mi primer proyecto profesional, desarrollado para un concurso estatal. Creamos una empresa ficticia donde me desempeñé como desarrollador principal. El sistema era un checador general para estudiantes y profesores que registraba asistencia de manera autónoma, enviaba SMS a padres confirmando la seguridad de los alumnos y gestionaba las faltas de asistencia."
-                                technologies={["Java", "NetBeans", "MySQL", "SMS API", "Swing", "JDBC"]}
-                                achievements={[
-                                    "Ganador del 2° lugar en concurso estatal",
-                                    "Sistema de notificaciones SMS en tiempo real",
-                                    "Gestión completa de 500+ usuarios simulados",
-                                    "Documentación técnica completa"
-                                ]}
-                            />
+                            {EXPERIENCES.map((exp) => (
+                                <ExperienceCard key={`${exp.title}-${exp.period}`} exp={exp} />
+                            ))}
                         </div>
                     </div>
 
-                    {/* Sidebar */}
-                    <div className="lg:w-1/3">
+                    <aside className="lg:w-1/3">
                         <div className="sticky top-24 space-y-6">
-                            {/* Skills Overview */}
-                            <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-700">
-                                <h3 className="font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                                    <Code className="w-5 h-5 text-blue-500" />
-                                    Stack Tecnológico
+                            {/* Especialidad */}
+                            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+                                <h3 className="font-semibold text-white mb-4 flex items-center gap-2">
+                                    <Code className="w-5 h-5 text-cyan-400" />
+                                    Especialidad
                                 </h3>
-                                <div className="space-y-3">
-                                    {[
-                                        { skill: 'Frontend', level: 90, color: 'bg-blue-500' },
-                                        { skill: 'Mobile', level: 85, color: 'bg-purple-500' },
-                                        { skill: 'Backend', level: 75, color: 'bg-green-500' },
-                                        { skill: 'Bases de Datos', level: 80, color: 'bg-orange-500' },
-                                    ].map((item, index) => (
-                                        <div key={index}>
-                                            <div className="flex justify-between text-sm mb-1">
-                                                <span className="text-gray-600 dark:text-gray-400">{item.skill}</span>
-                                                <span className="font-semibold text-gray-700 dark:text-gray-300">{item.level}%</span>
-                                            </div>
-                                            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                                                <div className={`${item.color} h-2 rounded-full`} style={{ width: `${item.level}%` }}></div>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-
-                            {/* Timeline Summary */}
-                            <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl p-5 text-white">
-                                <h3 className="font-semibold text-xl mb-4">Línea de Tiempo</h3>
                                 <div className="space-y-4">
                                     {[
-                                        { year: '2019', label: 'Inicio profesional', color: 'bg-green-400' },
-                                        { year: '2020', label: 'Desarrollo Web', color: 'bg-blue-400' },
-                                        { year: '2021', label: 'Mobile Dev', color: 'bg-purple-400' },
-                                        { year: '2023', label: 'Frontend Dev', color: 'bg-orange-400' },
-                                        { year: '2024', label: 'Full-Stack', color: 'bg-red-400' }
-                                    ].map((item, index) => (
-                                        <div key={index} className="flex items-center gap-3">
-                                            <div className={`w-3 h-3 rounded-full ${item.color}`}></div>
-                                            <div>
-                                                <div className="font-bold">{item.year}</div>
-                                                <div className="text-blue-100 text-sm">{item.label}</div>
+                                        {
+                                            label: "Diario",
+                                            items: ["React", "TypeScript", "Next.js", ".NET 8", "SQL Server"],
+                                            color: "bg-cyan-500/15 text-cyan-200 border-cyan-400/30",
+                                        },
+                                        {
+                                            label: "Recientes",
+                                            items: ["Node.js", "Ionic", "MongoDB", "Firebase", "Python"],
+                                            color: "bg-purple-500/15 text-purple-200 border-purple-400/30",
+                                        },
+                                        {
+                                            label: "Legacy / Soporte",
+                                            items: ["PHP", "Java", "MySQL"],
+                                            color: "bg-amber-500/15 text-amber-200 border-amber-400/30",
+                                        },
+                                    ].map((group) => (
+                                        <div key={group.label}>
+                                            <p className="text-xs uppercase tracking-wider text-gray-400 mb-2">
+                                                {group.label}
+                                            </p>
+                                            <div className="flex flex-wrap gap-1.5">
+                                                {group.items.map((tech) => (
+                                                    <span
+                                                        key={tech}
+                                                        className={`px-2 py-0.5 rounded-full text-xs border ${group.color}`}
+                                                    >
+                                                        {tech}
+                                                    </span>
+                                                ))}
                                             </div>
                                         </div>
                                     ))}
                                 </div>
                             </div>
 
-                            {/* Download CTA */}
-                            <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-700">
-                                <h3 className="font-semibold text-gray-900 dark:text-white mb-3">CV Completo</h3>
-                                <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
-                                    Descarga mi curriculum detallado con todas las experiencias, tecnologías y proyectos.
-                                </p>
-                                <a
-                                    href="./documents/cve.pdf"
-                                    download="Juan_Jose_Eusebio_Rodriguez_CV.pdf"
-                                    className="inline-flex items-center justify-center gap-2 w-full px-4 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-300 shadow-sm hover:shadow-md"
-                                >
-                                    <Download className="w-5 h-5" />
-                                    Descargar CV Completo
-                                </a>
-                            </div>
-
-                            {/* Key Metrics */}
-                            <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-700">
-                                <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Métricas Clave</h3>
-                                <div className="grid grid-cols-2 gap-3">
-                                    <div className="text-center p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                                        <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">10+</div>
-                                        <div className="text-xs text-gray-600 dark:text-gray-400">Proyectos</div>
-                                    </div>
-                                    <div className="text-center p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                                        <div className="text-2xl font-bold text-green-600 dark:text-green-400">100%</div>
-                                        <div className="text-xs text-gray-600 dark:text-gray-400">Satisfacción</div>
-                                    </div>
-                                    <div className="text-center p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
-                                        <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">6</div>
-                                        <div className="text-xs text-gray-600 dark:text-gray-400">Equipos</div>
-                                    </div>
-                                    <div className="text-center p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg">
-                                        <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">4</div>
-                                        <div className="text-xs text-gray-600 dark:text-gray-400">Recomendaciones</div>
-                                    </div>
+                            {/* Impacto */}
+                            <div className="bg-gradient-to-br from-cyan-500/20 to-purple-500/20 rounded-2xl p-5 border border-white/10">
+                                <h3 className="font-semibold text-white mb-4">Impacto medible</h3>
+                                <div className="space-y-3">
+                                    {[
+                                        { value: "−67%", label: "Tiempo de facturación (Freelance)", color: "text-cyan-300" },
+                                        { value: "+30%", label: "Rendimiento general (auditoría)", color: "text-purple-300" },
+                                        { value: "+25%", label: "Ventas digitales (Mercado Liz)", color: "text-pink-300" },
+                                        { value: "−40%", label: "Costos móviles (Lennken)", color: "text-emerald-300" },
+                                    ].map((m) => (
+                                        <div key={m.label} className="flex items-baseline gap-3">
+                                            <span className={`text-xl font-bold ${m.color}`}>{m.value}</span>
+                                            <span className="text-xs text-gray-300 leading-tight">{m.label}</span>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
+
+                            {/* Descargar CV */}
+                            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+                                <h3 className="font-semibold text-white mb-2">CV completo</h3>
+                                <p className="text-gray-400 text-sm mb-4">
+                                    Currículum detallado con tecnologías, logros y proyectos.
+                                </p>
+                                <a
+                                    href={CV_PATH}
+                                    download="Juan_Jose_Eusebio_Rodriguez_CV.pdf"
+                                    className="inline-flex items-center justify-center gap-2 w-full px-4 py-3 bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold rounded-lg hover:from-cyan-600 hover:to-purple-700 transition-all duration-300"
+                                >
+                                    <Download className="w-5 h-5" />
+                                    Descargar CV
+                                </a>
+                            </div>
                         </div>
-                    </div>
+                    </aside>
                 </div>
 
-                {/* Technologies Grid */}
-                <div className="mt-16">
-                    <div className="flex items-center justify-between mb-6">
-                        <div>
-                            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-                                Tecnologías <span className="text-blue-600 dark:text-blue-400">Dominadas</span>
-                            </h2>
-                            <p className="text-gray-600 dark:text-gray-400">Stack completo a lo largo de mi carrera</p>
-                        </div>
-                    </div>
+                {/* Formación & Reconocimientos */}
+                <section className="mt-16">
+                    <h2 className="text-2xl font-bold text-white mb-6">
+                        Formación &{" "}
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
+                            Reconocimientos
+                        </span>
+                    </h2>
 
-                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                        {[
-                            { name: 'React', level: 'Avanzado', color: 'bg-blue-100 dark:bg-blue-900/20 border-blue-200 dark:border-blue-700' },
-                            { name: 'TypeScript', level: 'Intermedio', color: 'bg-blue-100 dark:bg-blue-900/20 border-blue-200 dark:border-blue-700' },
-                            { name: 'Ionic', level: 'Avanzado', color: 'bg-purple-100 dark:bg-purple-900/20 border-purple-200 dark:border-purple-700' },
-                            { name: 'Node.js', level: 'Intermedio', color: 'bg-green-100 dark:bg-green-900/20 border-green-200 dark:border-green-700' },
-                            { name: 'NextJs', level: 'Intermedio', color: 'bg-gray-100 dark:bg-gray-900/20 border-gray-200 dark:border-gray-700' },
-                            { name: 'Firebase', level: 'Intermedio', color: 'bg-orange-100 dark:bg-orange-900/20 border-orange-200 dark:border-orange-700' },
-                            { name: 'MongoDB', level: 'Intermedio', color: 'bg-green-100 dark:bg-green-900/20 border-green-200 dark:border-green-700' },
-                            { name: 'PHP', level: 'Intermedio', color: 'bg-purple-100 dark:bg-purple-900/20 border-purple-200 dark:border-purple-700' },
-                            { name: 'C#', level: 'Intermedio', color: 'bg-blue-100 dark:bg-blue-900/20 border-blue-200 dark:border-blue-700' },
-                            { name: 'Java', level: 'Intermedio', color: 'bg-red-100 dark:bg-red-900/20 border-red-200 dark:border-red-700' },
-                            { name: 'JavaScript', level: 'Intermedio', color: 'bg-yellow-100 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-700' },
-                            { name: 'SQL', level: 'Avanzado', color: 'bg-blue-100 dark:bg-blue-900/20 border-blue-200 dark:border-blue-700' },
-                            { name: 'Git', level: 'Avanzado', color: 'bg-orange-100 dark:bg-orange-900/20 border-orange-200 dark:border-orange-700' },
-                            { name: 'AWS', level: 'Básico', color: 'bg-yellow-100 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-700' },
-                        ].map((tech, index) => (
+                    <div className="grid md:grid-cols-2 gap-4">
+                        {FORMATION.map((f) => (
                             <div
-                                key={index}
-                                className={`rounded-xl p-4 border ${tech.color} hover:shadow-md transition-shadow duration-200`}
+                                key={f.title}
+                                className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-white/10 flex items-start gap-4"
                             >
-                                <div className="text-center">
-                                    <div className="font-semibold text-gray-900 dark:text-white mb-2">{tech.name}</div>
-                                    <span className="text-xs px-2 py-1 bg-white dark:bg-gray-700 rounded-full text-gray-700 dark:text-gray-300">
-                                        {tech.level}
-                                    </span>
+                                <div className="w-12 h-12 rounded-xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center flex-shrink-0">
+                                    <GraduationCap className="w-6 h-6 text-cyan-300" />
+                                </div>
+                                <div>
+                                    <h3 className="font-semibold text-white">{f.title}</h3>
+                                    <p className="text-sm text-gray-400">{f.school}</p>
+                                    <p className="text-xs text-cyan-300 mt-1">
+                                        {f.period} · {f.note}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+
+                        {AWARDS.map((a) => (
+                            <div
+                                key={a.title}
+                                className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-white/10 flex items-start gap-4"
+                            >
+                                <div className="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center flex-shrink-0">
+                                    <Trophy className="w-6 h-6 text-amber-300" />
+                                </div>
+                                <div>
+                                    <h3 className="font-semibold text-white">{a.title}</h3>
+                                    <p className="text-sm text-gray-400">
+                                        {a.context} · {a.year}
+                                    </p>
+                                    <p className="text-xs text-gray-300 mt-1">{a.description}</p>
                                 </div>
                             </div>
                         ))}
                     </div>
-                </div>
+                </section>
 
-                {/* Career Goals */}
-                <div className="mt-16 bg-gradient-to-r from-blue-500/10 to-purple-500/10 dark:from-blue-500/20 dark:to-purple-500/20 rounded-2xl p-8 border border-blue-200/50 dark:border-blue-500/30">
-                    <div className="grid lg:grid-cols-2 gap-8 items-center">
-                        <div>
-                            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-                                Objetivos <span className="text-blue-600 dark:text-blue-400">Profesionales</span>
-                            </h3>
-                            <p className="text-gray-700 dark:text-gray-300 mb-6">
-                                Busco continuar mi crecimiento en desarrollo de software, especializándome en arquitecturas
-                                escalables y liderazgo técnico. Mi objetivo es contribuir a proyectos innovadores que
-                                impacten positivamente a los usuarios y empresas.
-                            </p>
-                            <div className="space-y-3">
-                                <div className="flex items-center gap-3">
-                                    <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
-                                        <span className="text-blue-600 dark:text-blue-400 font-bold">1</span>
-                                    </div>
-                                    <span className="text-gray-700 dark:text-gray-300">Arquitectura Cloud Native</span>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                    <div className="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900 flex items-center justify-center">
-                                        <span className="text-purple-600 dark:text-purple-400 font-bold">2</span>
-                                    </div>
-                                    <span className="text-gray-700 dark:text-gray-300">Liderazgo Técnico</span>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                    <div className="w-8 h-8 rounded-full bg-green-100 dark:bg-green-900 flex items-center justify-center">
-                                        <span className="text-green-600 dark:text-green-400 font-bold">3</span>
-                                    </div>
-                                    <span className="text-gray-700 dark:text-gray-300">Open Source Contributions</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="flex justify-center">
-                            <div className="relative w-64 h-64">
-                                <div className="absolute inset-0 rounded-full border-4 border-blue-200 dark:border-blue-700"></div>
-                                <div className="absolute inset-4 rounded-full border-4 border-purple-200 dark:border-purple-700"></div>
-                                <div className="absolute inset-8 rounded-full border-4 border-green-200 dark:border-green-700"></div>
-                                <div className="absolute inset-0 flex items-center justify-center">
-                                    <div className="text-center">
-                                        <div className="text-3xl font-bold text-gray-900 dark:text-white">+{calculateExperience(new Date(2019, 2, 1))}</div>
-                                        <div className="text-gray-600 dark:text-gray-400">Años de crecimiento</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                {/* Stack por categoría */}
+                <section className="mt-16">
+                    <div className="mb-6">
+                        <h2 className="text-2xl font-bold text-white">
+                            Stack{" "}
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
+                                completo
+                            </span>
+                        </h2>
+                        <p className="text-gray-400">Tecnologías a lo largo de mi carrera</p>
                     </div>
-                </div>
+
+                    <div className="grid md:grid-cols-3 gap-4">
+                        {[
+                            {
+                                title: "Especialidad (diario)",
+                                color: "border-cyan-400/30",
+                                dot: "bg-cyan-400",
+                                items: ["React", "TypeScript", "Next.js", ".NET 8", "SQL Server"],
+                            },
+                            {
+                                title: "Flujo (recientes)",
+                                color: "border-purple-400/30",
+                                dot: "bg-purple-400",
+                                items: ["Node.js", "Ionic", "MongoDB", "Firebase", "Python"],
+                            },
+                            {
+                                title: "Legacy / Soporte",
+                                color: "border-amber-400/30",
+                                dot: "bg-amber-400",
+                                items: ["PHP", "Java", "MySQL"],
+                            },
+                        ].map((group) => (
+                            <div
+                                key={group.title}
+                                className={`bg-gray-800/50 backdrop-blur-sm rounded-2xl p-5 border ${group.color}`}
+                            >
+                                <h3 className="text-sm font-semibold text-gray-200 mb-3 flex items-center gap-2">
+                                    <span className={`w-2.5 h-2.5 rounded-full ${group.dot}`} />
+                                    {group.title}
+                                </h3>
+                                <div className="flex flex-wrap gap-2">
+                                    {group.items.map((t) => (
+                                        <span
+                                            key={t}
+                                            className="px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-gray-200"
+                                        >
+                                            {t}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
             </div>
-        </div>
+        </main>
     );
 }
 
