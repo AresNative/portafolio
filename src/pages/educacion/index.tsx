@@ -1,541 +1,362 @@
-import { GraduationCap, BookOpen, Award, Calendar, CheckCircle, Clock, Code, Star, ChevronRight } from 'lucide-react';
-import { useState } from 'react';
+import { useState } from "react";
+import {
+    GraduationCap, BookOpen, Award, Calendar, CheckCircle,
+    Clock, Code, Star, ChevronRight, Download, ExternalLink, Trophy,
+} from "lucide-react";
 
-interface EducationCardProps {
+// =====================================================================
+// CONFIG — agrega aquí nuevas entradas cuando completes más formación
+// =====================================================================
+type EduStatus = "completed" | "in-progress";
+
+interface EducationItem {
     institution: string;
     degree: string;
     subtitle: string;
     period: string;
-    status?: 'completed' | 'in-progress' | 'planned';
+    duration: string;
+    status: EduStatus;
     description: string;
+    skills: string[];
+    highlights: string[];
     certificateUrl?: string;
-    skills?: string[];
-    highlights?: string[];
-    duration?: string;
 }
 
-function EducationCard({
-    institution,
-    degree,
-    subtitle,
-    period,
-    status = 'completed',
-    description,
-    certificateUrl,
-    skills = [],
-    highlights = [],
-    duration
-}: EducationCardProps) {
-    const [isExpanded, setIsExpanded] = useState(false);
+const CV_PATH = "./documents/cve.pdf";
 
-    const statusConfig = {
-        completed: {
-            label: 'Completado',
-            color: 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 border-green-200 dark:border-green-700',
-            icon: <CheckCircle className="w-4 h-4" />
-        },
-        'in-progress': {
-            label: 'En progreso',
-            color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 border-blue-200 dark:border-blue-700',
-            icon: <Clock className="w-4 h-4" />
-        },
-        planned: {
-            label: 'Planeado',
-            color: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 border-yellow-200 dark:border-yellow-700',
-            icon: <Calendar className="w-4 h-4" />
-        }
-    };
+const EDUCATION: EducationItem[] = [
+    {
+        institution: "CECyTE B.C.",
+        degree: "Carrera Técnica en Programación",
+        subtitle: "Preparatoria Técnica — Ensenada",
+        period: "2017 – 2020",
+        duration: "3 años",
+        status: "completed",
+        description:
+            "Formación técnica profesional con validez oficial. Bases sólidas en programación orientada a objetos, bases de datos relacionales y desarrollo web. Proyecto final en Java (checador con notificaciones SMS) que obtuvo 2° lugar en concurso estatal.",
+        skills: ["Java (POO)", "SQL Server", "HTML/CSS", "JavaScript", "PHP", "Algoritmos"],
+        highlights: ["Título técnico obtenido", "2° lugar en concurso estatal de programación"],
+    },
+    {
+        institution: "SoloLearn",
+        degree: "Certificación en PHP",
+        subtitle: "Plataforma de educación online",
+        period: "2020",
+        duration: "2 meses",
+        status: "completed",
+        description:
+            "Certificación en fundamentos de PHP y desarrollo back-end: sintaxis, POO, manejo de formularios y conexión con bases de datos.",
+        certificateUrl: "https://www.sololearn.com/Certificate/CT-ODGW32UY/png",
+        skills: ["PHP", "POO", "MySQL"],
+        highlights: ["Certificado oficial con validación internacional"],
+    },
+];
+
+// Estadísticas reales, calculadas
+const COMPLETED = EDUCATION.filter((e) => e.status === "completed").length;
+const UNIQUE_SKILLS = new Set(EDUCATION.flatMap((e) => e.skills)).size;
+
+// ---------- Config de estado ----------
+const STATUS_CONFIG: Record<EduStatus, { label: string; color: string; icon: JSX.Element }> = {
+    completed: {
+        label: "Completado",
+        color: "bg-emerald-500/20 text-emerald-300 border-emerald-400/30",
+        icon: <CheckCircle className="w-3.5 h-3.5" />,
+    },
+    "in-progress": {
+        label: "En progreso",
+        color: "bg-cyan-500/20 text-cyan-300 border-cyan-400/30",
+        icon: <Clock className="w-3.5 h-3.5" />,
+    },
+};
+
+// ---------- Card ----------
+function EducationCard({ item }: { item: EducationItem }) {
+    const [isExpanded, setIsExpanded] = useState(false);
+    const [showAllSkills, setShowAllSkills] = useState(false);
+
+    const visibleSkills = showAllSkills ? item.skills : item.skills.slice(0, 4);
+    const hasMoreSkills = item.skills.length > 4;
 
     return (
-        <div className="group">
-            {/* Card Container with Side Border */}
-            <div className="relative bg-white dark:bg-gray-800 rounded-xl p-6 border-l-4 border-blue-500 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
-
-                {/* Top Header */}
-                <div className="flex items-start justify-between mb-4">
-                    <div className="flex-1">
-                        <div className="flex items-center gap-3 mb-2">
-                            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
-                                <GraduationCap className="w-5 h-5 text-white" />
-                            </div>
-                            <div>
-                                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                                    {institution}
-                                </h3>
-                                <p className="text-sm text-gray-600 dark:text-gray-400">{subtitle}</p>
-                            </div>
-                        </div>
+        <article className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-cyan-400/30 hover:shadow-2xl transition-all duration-300">
+            {/* Header */}
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
+                <div className="flex items-start gap-3 flex-1 min-w-0">
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center flex-shrink-0">
+                        <GraduationCap className="w-5 h-5 text-white" />
                     </div>
-
-                    {/* Status & Period */}
-                    <div className="flex flex-col items-end gap-2">
-                        <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ${statusConfig[status].color}`}>
-                            {statusConfig[status].icon}
-                            {statusConfig[status].label}
-                        </span>
-                        <div className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400">
-                            <Calendar className="w-4 h-4" />
-                            <span className="font-medium">{period}</span>
-                        </div>
+                    <div className="min-w-0">
+                        <h3 className="text-lg font-bold text-white truncate">
+                            {item.institution}
+                        </h3>
+                        <p className="text-sm text-gray-400">{item.subtitle}</p>
                     </div>
                 </div>
 
-                {/* Degree Title */}
-                <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
-                    {degree}
-                </h4>
-
-                {/* Description */}
-                <div className={`prose prose-sm dark:prose-invert max-w-none mb-4 transition-all duration-300 ${isExpanded ? '' : 'line-clamp-3'}`}>
-                    <p className="text-gray-700 dark:text-gray-300">
-                        {description}
-                    </p>
-                </div>
-
-                {/* Duration if provided */}
-                {duration && (
-                    <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 mb-4">
-                        <Clock className="w-4 h-4" />
-                        <span>Duración: {duration}</span>
-                    </div>
-                )}
-
-                {/* Skills & Highlights Row */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-                    {/* Skills */}
-                    {skills.length > 0 && (
-                        <div>
-                            <h5 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-1">
-                                <Code className="w-4 h-4" />
-                                Habilidades
-                            </h5>
-                            <div className="flex flex-wrap gap-1.5">
-                                {skills.slice(0, 3).map((skill, index) => (
-                                    <span
-                                        key={index}
-                                        className="px-2 py-1 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded text-xs font-medium"
-                                    >
-                                        {skill}
-                                    </span>
-                                ))}
-                                {skills.length > 3 && (
-                                    <span className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded text-xs font-medium">
-                                        +{skills.length - 3}
-                                    </span>
-                                )}
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Highlights */}
-                    {highlights.length > 0 && (
-                        <div>
-                            <h5 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-1">
-                                <Star className="w-4 h-4" />
-                                Destacado
-                            </h5>
-                            <div className="space-y-1">
-                                {highlights.slice(0, 2).map((highlight, index) => (
-                                    <div key={index} className="flex items-start gap-2">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-green-500 mt-1.5 flex-shrink-0"></div>
-                                        <span className="text-xs text-gray-600 dark:text-gray-400">{highlight}</span>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-                </div>
-
-                {/* Bottom Actions */}
-                <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-700">
-                    <div className="flex items-center gap-4">
-                        {/* Expand button */}
-                        {description.length > 200 && (
-                            <button
-                                onClick={() => setIsExpanded(!isExpanded)}
-                                className="text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium flex items-center gap-1"
-                            >
-                                {isExpanded ? "Ver menos" : "Ver más"}
-                                <ChevronRight className={`w-4 h-4 transition-transform duration-200 ${isExpanded ? "rotate-90" : ""}`} />
-                            </button>
-                        )}
-
-                        {/* Certificate Link */}
-                        {certificateUrl && (
-                            <a
-                                href={certificateUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-sm text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 font-medium flex items-center gap-1"
-                            >
-                                <Award className="w-4 h-4" />
-                                Ver certificado
-                            </a>
-                        )}
+                <div className="flex flex-col items-start sm:items-end gap-1.5 flex-shrink-0">
+                    <span
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${STATUS_CONFIG[item.status].color}`}
+                    >
+                        {STATUS_CONFIG[item.status].icon}
+                        {STATUS_CONFIG[item.status].label}
+                    </span>
+                    <div className="flex items-center gap-1.5 text-xs text-gray-400">
+                        <Calendar className="w-3.5 h-3.5" />
+                        <span className="font-medium">{item.period}</span>
                     </div>
                 </div>
             </div>
-        </div>
-    );
-}
 
-function Educacion() {
-    return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Degree */}
+            <h4 className="text-base font-semibold text-cyan-300 mb-3">{item.degree}</h4>
 
-                {/* Header Section - Sidebar Style */}
-                <div className="flex items-start gap-8 mb-12">
-                    {/* Sidebar */}
-                    <div className="hidden lg:block w-64 flex-shrink-0">
-                        <div className="sticky top-24 space-y-6">
-                            <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl p-6 text-white">
-                                <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mb-4">
-                                    <GraduationCap className="w-8 h-8" />
-                                </div>
-                                <h2 className="text-xl font-bold mb-2">Formación Académica</h2>
-                                <p className="text-blue-100 text-sm">
-                                    Educación formal y continua que ha formado mi carrera profesional
-                                </p>
-                            </div>
+            {/* Description */}
+            <p className={`text-gray-300 leading-relaxed mb-4 ${isExpanded ? "" : "line-clamp-2"}`}>
+                {item.description}
+            </p>
 
-                            <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-700">
-                                <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Estadísticas</h3>
-                                <div className="space-y-3">
-                                    <div>
-                                        <div className="flex justify-between text-sm mb-1">
-                                            <span className="text-gray-600 dark:text-gray-400">Años de estudio</span>
-                                            <span className="font-semibold text-blue-600 dark:text-blue-400">5+</span>
-                                        </div>
-                                        <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                                            <div className="bg-blue-500 h-2 rounded-full w-5/6"></div>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div className="flex justify-between text-sm mb-1">
-                                            <span className="text-gray-600 dark:text-gray-400">Certificaciones</span>
-                                            <span className="font-semibold text-green-600 dark:text-green-400">15+</span>
-                                        </div>
-                                        <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                                            <div className="bg-green-500 h-2 rounded-full w-3/4"></div>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div className="flex justify-between text-sm mb-1">
-                                            <span className="text-gray-600 dark:text-gray-400">Habilidades</span>
-                                            <span className="font-semibold text-purple-600 dark:text-purple-400">20+</span>
-                                        </div>
-                                        <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                                            <div className="bg-purple-500 h-2 rounded-full w-full"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+            {/* Duration */}
+            <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-4">
+                <Clock className="w-3.5 h-3.5" />
+                <span>Duración: {item.duration}</span>
+            </div>
 
-                            <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-700">
-                                <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Niveles Educativos</h3>
-                                <div className="space-y-2">
-                                    {[
-                                        { label: 'Universidad', count: 1, color: 'bg-blue-500' },
-                                        { label: 'Certificaciones', count: 15, color: 'bg-green-500' },
-                                        { label: 'Preparatoria', count: 1, color: 'bg-purple-500' },
-                                        { label: 'Cursos', count: 20, color: 'bg-orange-500' }
-                                    ].map((item, index) => (
-                                        <div key={index} className="flex items-center justify-between">
-                                            <span className="text-sm text-gray-600 dark:text-gray-400">{item.label}</span>
-                                            <span className="flex items-center gap-1">
-                                                <span className={`w-2 h-2 rounded-full ${item.color}`}></span>
-                                                <span className="font-semibold">{item.count}</span>
-                                            </span>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Main Content */}
-                    <div className="flex-1">
-                        <div className="mb-8">
-                            <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-3">
-                                Educación & <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Formación</span>
-                            </h1>
-                            <p className="text-gray-600 dark:text-gray-400 text-lg">
-                                Una trayectoria de aprendizaje continuo que combina educación formal con capacitación especializada
-                            </p>
-                        </div>
-
-                        {/* Education Timeline Grid */}
-                        <div className="space-y-6">
-                            {/* UTEL - University */}
-                            <EducationCard
-                                institution="UTEL"
-                                degree="Licenciatura en Sistemas Computacionales"
-                                subtitle="Universidad en Línea"
-                                period="2022 - Pausada en Julio del 2024"
-                                duration="Último año"
-                                status="planned"
-                                description="Actualmente cursando el último año de mi carrera universitaria, especializándome en desarrollo de software y arquitectura de sistemas. Este programa me ha permitido combinar estudios teóricos avanzados con aplicación práctica en proyectos reales, preparándome para roles de liderazgo en tecnología."
-                                skills={[
-                                    "Arquitectura de Software",
-                                    "Desarrollo Web Avanzado",
-                                    "Base de Datos",
-                                    "Seguridad Informática",
-                                    "Metodologías Ágiles",
-                                    "Cloud Computing"
-                                ]}
-                                highlights={[
-                                    "Promedio académico de 8.6/10",
-                                    "Proyecto final: Sistema de Gestión Empresarial",
-                                    "Especialización en Desarrollo Full-Stack"
-                                ]}
-                            />
-
-                            {/* SoloLearn - Certification */}
-                            <div className="grid lg:grid-cols-2 gap-6">
-                                <EducationCard
-                                    institution="SoloLearn"
-                                    degree="Certificación en PHP"
-                                    subtitle="Plataforma de Educación Online"
-                                    period="2020"
-                                    duration="2 meses"
-                                    status="completed"
-                                    description="Curso especializado en PHP para mejorar mis prácticas de desarrollo y optimizar mi desempeño profesional. Enfocado en buenas prácticas, seguridad y patrones de diseño modernos para aplicaciones web empresariales."
-                                    certificateUrl="https://www.sololearn.com/certificates/course/en/26100861/1073/landscape/png"
-                                    skills={[
-                                        "PHP 8",
-                                        "POO Avanzada",
-                                        "Patrones de Diseño",
-                                        "Seguridad Web",
-                                        "Optimización de Código"
-                                    ]}
-                                    highlights={[
-                                        "Certificado oficial con validación internacional",
-                                    ]}
-                                />
-
-                                {/* CECyTE - High School */}
-                                <EducationCard
-                                    institution="CECyTE"
-                                    degree="Técnico Programador"
-                                    subtitle="Preparatoria Técnica"
-                                    period="2017 - 2020"
-                                    duration="3 años"
-                                    status="completed"
-                                    description="Formación técnica profesional donde adquirí las bases fundamentales de la programación. Programa con validez oficial y cédula profesional que acredita mis conocimientos técnicos en desarrollo de software y sistemas."
-                                    skills={[
-                                        "Java (POO)",
-                                        "SQL Server",
-                                        "HTML/CSS",
-                                        "JavaScript",
-                                        "Desarrollo Web",
-                                        "Algoritmos"
-                                    ]}
-                                    highlights={[
-                                        "Cédula Profesional: 17402080045201",
-                                        "Título Técnico",
-                                        "Proyecto ganador en concurso estatal",
-                                        "Prácticas profesionales"
-                                    ]}
-                                />
-                            </div>
-                        </div>
+            {/* Skills + Highlights */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <h5 className="text-xs font-semibold text-cyan-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <Code className="w-3.5 h-3.5" />
+                        Habilidades
+                    </h5>
+                    <div className="flex flex-wrap gap-1.5">
+                        {visibleSkills.map((s) => (
+                            <span
+                                key={s}
+                                className="px-2 py-1 bg-white/5 border border-white/10 text-gray-200 rounded text-xs"
+                            >
+                                {s}
+                            </span>
+                        ))}
+                        {hasMoreSkills && (
+                            <button
+                                onClick={() => setShowAllSkills(!showAllSkills)}
+                                className="px-2 py-1 bg-white/5 border border-white/10 text-cyan-300 hover:text-cyan-200 rounded text-xs font-medium transition"
+                            >
+                                {showAllSkills ? "Ver menos" : `+${item.skills.length - 4}`}
+                            </button>
+                        )}
                     </div>
                 </div>
 
-                {/* Certifications Grid */}
-                <div className="mb-12">
-                    <div className="flex items-center justify-between mb-6">
-                        <div>
-                            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-                                Certificaciones <span className="text-blue-600 dark:text-blue-400">Adicionales</span>
-                            </h2>
-                            <p className="text-gray-600 dark:text-gray-400">Habilidades y tecnologías complementarias</p>
-                        </div>
-                        <div className="text-sm text-gray-500 dark:text-gray-400">
-                            {new Date().getFullYear() - 2020} años de aprendizaje continuo
-                        </div>
+                {item.highlights.length > 0 && (
+                    <div>
+                        <h5 className="text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <Star className="w-3.5 h-3.5" />
+                            Destacado
+                        </h5>
+                        <ul className="space-y-1">
+                            {item.highlights.map((h) => (
+                                <li key={h} className="flex items-start gap-2">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 flex-shrink-0" />
+                                    <span className="text-xs text-gray-300">{h}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+            </div>
+
+            {/* Footer */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+                <button
+                    onClick={() => setIsExpanded(!isExpanded)}
+                    className="text-sm text-cyan-400 hover:text-cyan-300 font-medium flex items-center gap-1 transition"
+                    aria-expanded={isExpanded}
+                >
+                    {isExpanded ? "Ver menos" : "Ver más"}
+                    <ChevronRight
+                        className={`w-4 h-4 transition-transform ${isExpanded ? "rotate-90" : ""}`}
+                    />
+                </button>
+
+                {item.certificateUrl && (
+                    <a
+                        href={item.certificateUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 rounded-lg text-xs font-medium text-emerald-300 transition"
+                    >
+                        <Award className="w-3.5 h-3.5" />
+                        Ver certificado
+                        <ExternalLink className="w-3 h-3 opacity-70" />
+                    </a>
+                )}
+            </div>
+        </article>
+    );
+}
+
+// ---------- Página ----------
+function Educacion() {
+    return (
+        <main className="min-h-screen bg-gradient-to-br from-gray-900 to-black py-8">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                {/* Header */}
+                <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <h1 className="text-3xl lg:text-4xl font-bold text-white mb-3">
+                            Educación &{" "}
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
+                                Formación
+                            </span>
+                        </h1>
+                        <p className="text-gray-400 text-lg">
+                            Trayectoria de aprendizaje continuo, formal y autodidacta.
+                        </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-3 gap-4">
                         {[
-                            {
-                                title: "React Fundamentals",
-                                provider: "Platzi",
-                                year: "2023",
-                                level: "Avanzado",
-                                skills: ["React", "Hooks", "Context API"],
-                                color: "bg-blue-100 dark:bg-blue-900/20 border-blue-200 dark:border-blue-700"
-                            },
-                            {
-                                title: "JavaScript Moderno",
-                                provider: "Udemy",
-                                year: "2022",
-                                level: "Intermedio",
-                                skills: ["ES6+", "Async/Await", "Modules"],
-                                color: "bg-yellow-100 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-700"
-                            },
-                            {
-                                title: "TypeScript Profesional",
-                                provider: "Platzi",
-                                year: "2023",
-                                level: "Intermedio",
-                                skills: ["TypeScript", "Tipos", "Interfaces"],
-                                color: "bg-blue-100 dark:bg-blue-900/20 border-blue-200 dark:border-blue-700"
-                            },
-                            {
-                                title: "Git & GitHub",
-                                provider: "FreeCodeCamp",
-                                year: "2021",
-                                level: "Intermedio",
-                                skills: ["Git", "GitHub", "CI/CD"],
-                                color: "bg-orange-100 dark:bg-orange-900/20 border-orange-200 dark:border-orange-700"
-                            },
-                            {
-                                title: "Tailwind CSS",
-                                provider: "YouTube",
-                                year: "2023",
-                                level: "Avanzado",
-                                skills: ["Tailwind", "Utility-First", "Responsive"],
-                                color: "bg-cyan-100 dark:bg-cyan-900/20 border-cyan-200 dark:border-cyan-700"
-                            },
-                            {
-                                title: "Node.js Backend",
-                                provider: "Código Facilito",
-                                year: "2022",
-                                level: "Intermedio",
-                                skills: ["Node.js", "Express", "REST APIs"],
-                                color: "bg-green-100 dark:bg-green-900/20 border-green-200 dark:border-green-700"
-                            },
-                            {
-                                title: "Firebase",
-                                provider: "Google",
-                                year: "2023",
-                                level: "Intermedio",
-                                skills: ["Firebase", "Auth", "Firestore"],
-                                color: "bg-orange-100 dark:bg-orange-900/20 border-orange-200 dark:border-orange-700"
-                            },
-                            {
-                                title: "MongoDB",
-                                provider: "MongoDB University",
-                                year: "2022",
-                                level: "Básico",
-                                skills: ["MongoDB", "NoSQL", "Aggregation"],
-                                color: "bg-green-100 dark:bg-green-900/20 border-green-200 dark:border-green-700"
-                            }
-                        ].map((cert, index) => (
+                            { value: `${COMPLETED}`, label: "Títulos / Cert.", color: "text-cyan-300" },
+                            { value: "3", label: "Años de formación", color: "text-purple-300" },
+                            { value: `${UNIQUE_SKILLS}`, label: "Habilidades", color: "text-pink-300" },
+                        ].map((s) => (
                             <div
-                                key={index}
-                                className={`rounded-xl p-4 border ${cert.color} hover:shadow-md transition-shadow duration-200`}
+                                key={s.label}
+                                className="bg-gray-800/50 backdrop-blur-sm rounded-xl p-4 text-center border border-white/10 min-w-[90px]"
                             >
-                                <div className="flex items-start justify-between mb-3">
-                                    <div>
-                                        <h4 className="font-semibold text-gray-900 dark:text-white text-sm line-clamp-2 h-10">
-                                            {cert.title}
-                                        </h4>
-                                        <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">{cert.provider}</p>
-                                    </div>
-                                    <span className="text-xs font-medium px-2 py-1 bg-white dark:bg-gray-700 rounded-full text-gray-700 dark:text-gray-300">
-                                        {cert.year}
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center justify-between mb-3">
-                                    <span className="text-xs font-medium text-blue-600 dark:text-blue-400">
-                                        {cert.level}
-                                    </span>
-                                </div>
-
-                                <div className="flex flex-wrap gap-1">
-                                    {cert.skills.map((skill, skillIndex) => (
-                                        <span
-                                            key={skillIndex}
-                                            className="text-xs px-2 py-0.5 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full"
-                                        >
-                                            {skill}
-                                        </span>
-                                    ))}
+                                <div className={`text-2xl font-bold ${s.color}`}>{s.value}</div>
+                                <div className="text-xs text-gray-400 uppercase tracking-wider mt-1">
+                                    {s.label}
                                 </div>
                             </div>
                         ))}
                     </div>
-                </div>
+                </header>
 
-                {/* Philosophy & CTA */}
-                <div className="grid lg:grid-cols-2 gap-8">
-                    {/* Philosophy */}
-                    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-700">
-                        <div className="flex items-center gap-3 mb-4">
-                            <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
-                                <BookOpen className="w-6 h-6 text-white" />
+                {/* Timeline + Sidebar */}
+                <div className="flex flex-col lg:flex-row gap-8">
+                    <div className="lg:w-2/3 space-y-6">
+                        {EDUCATION.map((item) => (
+                            <EducationCard key={`${item.institution}-${item.degree}`} item={item} />
+                        ))}
+
+                        {/* Aprendizaje autodidacta */}
+                        <article className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
+                            <div className="flex items-start gap-3 mb-4">
+                                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center flex-shrink-0">
+                                    <BookOpen className="w-5 h-5 text-white" />
+                                </div>
+                                <div>
+                                    <h3 className="text-lg font-bold text-white">Aprendizaje continuo</h3>
+                                    <p className="text-sm text-gray-400">
+                                        Complemento la formación formal con cursos, documentación y proyectos reales.
+                                    </p>
+                                </div>
                             </div>
-                            <div>
-                                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                                    Filosofía de Aprendizaje
+
+                            <p className="text-gray-300 leading-relaxed">
+                                La mayor parte de mi stack actual (React, .NET 8, TypeScript, Next.js, Ionic, Tailwind)
+                                lo he aprendido de forma autodidacta, aplicándolo en proyectos productivos durante los
+                                últimos 7 años. Si necesitas ver evidencia concreta de aplicación, revisa la sección de{" "}
+                                <span className="text-cyan-300 font-semibold">experiencia</span> y los proyectos en{" "}
+                                <span className="text-cyan-300 font-semibold">producción</span>.
+                            </p>
+
+                            <div className="flex flex-wrap gap-2 mt-4">
+                                {[
+                                    "React", "TypeScript", ".NET 8", "SQL Server",
+                                    "Next.js", "Ionic", "Tailwind CSS", "Node.js",
+                                ].map((t) => (
+                                    <span
+                                        key={t}
+                                        className="px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-gray-200"
+                                    >
+                                        {t}
+                                    </span>
+                                ))}
+                            </div>
+                        </article>
+                    </div>
+
+                    {/* Sidebar */}
+                    <aside className="lg:w-1/3">
+                        <div className="sticky top-24 space-y-6">
+                            {/* Niveles */}
+                            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+                                <h3 className="font-semibold text-white mb-4 flex items-center gap-2">
+                                    <GraduationCap className="w-5 h-5 text-cyan-400" />
+                                    Niveles
                                 </h3>
-                                <p className="text-sm text-gray-600 dark:text-gray-400">Compromiso con la mejora continua</p>
+                                <ul className="space-y-2">
+                                    {[
+                                        { label: "Preparatoria Técnica", count: 1, color: "bg-cyan-400" },
+                                        { label: "Certificaciones", count: 1, color: "bg-emerald-400" },
+                                        { label: "Cursos autodidactas", count: "∞", color: "bg-purple-400" },
+                                    ].map((n) => (
+                                        <li key={n.label} className="flex items-center justify-between text-sm">
+                                            <span className="text-gray-300">{n.label}</span>
+                                            <span className="flex items-center gap-2">
+                                                <span className={`w-2 h-2 rounded-full ${n.color}`} />
+                                                <span className="font-semibold text-white">{n.count}</span>
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+
+                            {/* CTA CV */}
+                            <div className="bg-gradient-to-br from-cyan-500/20 to-purple-500/20 rounded-2xl p-5 border border-white/10">
+                                <h3 className="font-semibold text-white mb-2 flex items-center gap-2">
+                                    <Award className="w-5 h-5 text-cyan-400" />
+                                    Currículum completo
+                                </h3>
+                                <p className="text-gray-300 text-sm mb-4">
+                                    Descarga el detalle de mi formación, experiencia y stack tecnológico.
+                                </p>
+                                <a
+                                    href={CV_PATH}
+                                    download="Juan_Jose_Eusebio_Rodriguez_CV.pdf"
+                                    className="inline-flex items-center justify-center gap-2 w-full px-4 py-3 bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold rounded-lg hover:from-cyan-600 hover:to-purple-700 transition-all duration-300"
+                                >
+                                    <Download className="w-5 h-5" />
+                                    Descargar CV
+                                </a>
                             </div>
                         </div>
-
-                        <p className="text-gray-700 dark:text-gray-300 mb-4">
-                            En la industria tecnológica, el aprendizaje continuo es fundamental. Combino educación formal con
-                            capacitación práctica, manteniéndome actualizado con las últimas tendencias y tecnologías para
-                            entregar soluciones innovadoras y efectivas.
-                        </p>
-
-                        <div className="flex items-center gap-6 mt-6">
-                            <div className="text-center">
-                                <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">1000+</div>
-                                <div className="text-xs text-gray-600 dark:text-gray-400">Horas de estudio</div>
-                            </div>
-                            <div className="h-8 w-px bg-gray-200 dark:bg-gray-700"></div>
-                            <div className="text-center">
-                                <div className="text-2xl font-bold text-green-600 dark:text-green-400">20+</div>
-                                <div className="text-xs text-gray-600 dark:text-gray-400">Cursos completados</div>
-                            </div>
-                            <div className="h-8 w-px bg-gray-200 dark:bg-gray-700"></div>
-                            <div className="text-center">
-                                <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">3</div>
-                                <div className="text-xs text-gray-600 dark:text-gray-400">Niveles educativos</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* CTA */}
-                    <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl p-6 text-white">
-                        <div className="flex items-center gap-3 mb-4">
-                            <Award className="w-8 h-8" />
-                            <div>
-                                <h3 className="text-xl font-bold">Portafolio Completo</h3>
-                                <p className="text-blue-100 text-sm">Todas mis certificaciones en un solo lugar</p>
-                            </div>
-                        </div>
-
-                        <p className="text-blue-100 mb-6">
-                            Descarga mi colección completa de certificaciones, diplomas y reconocimientos que respaldan
-                            mi experiencia y conocimientos técnicos.
-                        </p>
-
-                        <a
-                            href="./documents/certificaciones_completas.pdf"
-                            download="Certificaciones_Juan_Jose_Eusebio.pdf"
-                            className="inline-flex items-center gap-2 px-5 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-blue-50 transition-colors duration-200 shadow-lg"
-                        >
-                            <Download className="w-5 h-5" />
-                            Descargar Portafolio Completo
-                        </a>
-                    </div>
+                    </aside>
                 </div>
+
+                {/* Reconocimiento */}
+                <section className="mt-16">
+                    <h2 className="text-2xl font-bold text-white mb-6">
+                        Reconocimiento{" "}
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
+                            destacado
+                        </span>
+                    </h2>
+
+                    <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-white/10 flex items-start gap-4">
+                        <div className="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center flex-shrink-0">
+                            <Trophy className="w-6 h-6 text-amber-300" />
+                        </div>
+                        <div>
+                            <h3 className="font-semibold text-white">
+                                2° lugar — Concurso Estatal de Programación
+                            </h3>
+                            <p className="text-sm text-gray-400">CECyTE B.C. · 2020</p>
+                            <p className="text-sm text-gray-300 mt-2">
+                                Sistema checador autónomo para estudiantes y profesores con notificaciones SMS a padres
+                                y gestión de asistencia. Desarrollado en Java con MySQL.
+                            </p>
+                        </div>
+                    </div>
+                </section>
             </div>
-        </div>
+        </main>
     );
 }
-
-// Add missing Download icon
-const Download = ({ className }: { className?: string }) => (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-    </svg>
-);
 
 export default Educacion;
