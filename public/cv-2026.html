@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CV - Juan José Eusebio Rodríguez</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #525659;
+            font-family: 'EB Garamond', 'Times New Roman', 'Courier New', Courier, monospace;
+            color: #222;
+            font-size: 11pt;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 20px auto;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ENCABEZADO */
+        .header {
+            background-color: #1e2b3c;
+            color: white;
+            padding: 25px 30px 30px 20px;
+            font-family: 'Montserrat', sans-serif;
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 22pt;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .header h2 {
+            margin: 5px 0 15px 0;
+            font-size: 12pt;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .header p {
+            margin: 0;
+            font-size: 9pt;
+            letter-spacing: 0.5px;
+        }
+
+        /* CONTENIDO */
+        .content {
+            padding: 10px 45px;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 2px solid #1e2b3c;
+            padding-bottom: 2px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin: 0 0 10px 0;
+            line-height: 1.4;
+            text-align: justify;
+        }
+
+        /* EXPERIENCIA */
+        .job {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .job-left {
+            width: 28%;
+            padding-right: 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 8.5pt;
+            line-height: 1.3;
+        }
+
+        .job-right {
+            width: 72%;
+            font-size: 10pt;
+        }
+
+        .job-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 9.5pt;
+            margin-bottom: 3px;
+            line-height: 1.2;
+        }
+
+        .job-company {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 9pt;
+            margin-bottom: 2px;
+        }
+
+        .job-links {
+            font-size: 8.5pt;
+            color: #444;
+            margin-bottom: 5px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .job-desc {
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .job-achievements {
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        ul {
+            margin: 0 0 5px 0;
+            padding-left: 15px;
+        }
+
+        li {
+            margin-bottom: 3px;
+            line-height: 1.3;
+        }
+
+        .job-tech {
+            font-style: italic;
+            font-size: 9pt;
+            color: #333;
+            margin-top: 5px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* FORMACIÓN Y HABILIDADES */
+        .education-item {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        
+        .edu-left {
+            width: 28%;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 8.5pt;
+            padding-right: 15px;
+        }
+
+        .edu-right {
+            width: 72%;
+            font-size: 10pt;
+        }
+
+        .edu-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 9.5pt;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .skill-row {
+            display: flex;
+            font-size: 10pt;
+        }
+
+        .skill-label {
+            width: 28%;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 8.5pt;
+            font-weight: 700;
+            padding-right: 15px;
+        }
+
+        .skill-values {
+            width: 72%;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        /* SALTO DE PÁGINA */
+        .page-break {
+            page-break-before: always;
+        }
+
+        /* CONFIGURACIÓN DE IMPRESIÓN */
+@media print {
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+    }
+
+    .page {
+        width: 210mm;
+        min-height: 0;          /* no forzar los 297mm */
+        height: auto;           /* ni el 100% */
+        margin: 0;
+        box-shadow: none;
+        overflow: visible;      /* que no recorte nada */
+        page-break-after: auto; /* evita la hoja en blanco extra */
+        break-after: auto;
+    }
+
+    /* ENCABEZADO más compacto */
+    .header {
+        padding: 14px 24px 20px 18px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .header h1 { font-size: 15pt; }
+    .header h2 { font-size: 9pt; margin: 3px 0 8px 0; }
+    .header p  { font-size: 7.5pt; }
+
+    .content { padding: 4px 30px 8px; }
+
+    .section-title {
+        font-size: 8.5pt;
+        margin-top: 9px;
+        margin-bottom: 4px;
+        padding-bottom: 1px;
+    }
+
+    p {
+        font-size: 8.5pt;
+        line-height: 1.22;
+        margin-bottom: 3px;
+    }
+
+    /* EXPERIENCIA */
+    .job { margin-bottom: 6px; }
+
+    .job-left  { font-size: 6.8pt; line-height: 1.15; padding-right: 10px; }
+    .job-right { font-size: 8pt; }
+
+    .job-title   { font-size: 8pt;   margin-bottom: 1px; }
+    .job-company { font-size: 7.5pt; }
+    .job-links   { font-size: 6.8pt; margin-bottom: 1px; }
+
+    .job-desc,
+    .job-achievements { font-size: 8pt; line-height: 1.18; margin-bottom: 2px; }
+
+    ul { margin: 0 0 3px 0; padding-left: 12px; }
+    li { margin-bottom: 1px; line-height: 1.2; }
+
+    /* FORMACIÓN */
+    .education-item { margin-bottom: 3px; }
+    .edu-left,
+    .edu-right,
+    .edu-title { font-size: 8pt; }
+
+    /* HABILIDADES */
+    .skills-grid  { gap: 2px; }
+    .skill-row    { font-size: 8pt; line-height: 1.2; }
+    .skill-label  { font-size: 6.8pt; padding-right: 10px; }
+    .skill-values { font-size: 8pt; }
+
+    /* AJUSTE FINO (solo si hace falta):
+       1 = normal | 0.95 = todo un poco más pequeño | 1.05 = más grande
+    .page { zoom: 1; }
+    */
+}
+    </style>
+</head>
+<body>
+
+    <!-- PÁGINA 1 -->
+    <div class="page">
+        <div class="header">
+            <h1>JUAN JOSÉ EUSEBIO RODRÍGUEZ</h1>
+            <h2>Full-Stack Developer | Técnico en Programación </h2>
+            <p>Ensenada, B.C. • +52 646 289 54 21 • juanerpgr@gmail.com • <a href="https://miportafolio-3de0c.web.app/" style="color:#fff" target="_blank">https://eusebio.dev</a></p>
+        </div>
+
+        <div class="content">
+            <div class="section-title">PERFIL</div>
+            <p>Programador Full-Stack con más de 7 años de experiencia en el ciclo completo de desarrollo de software. Especializado en la arquitectura de aplicaciones web escalables y la optimización de sistemas heredados. Combino un profundo conocimiento en Front-End (React/TypeScript) con sólidas bases en Back-End (.NET/SQL) para entregar soluciones de alto impacto orientadas a la reducción de costos operativos.</p>
+            <p>Inicié en el desarrollo de software a temprana edad, lo que me permitió adquirir una visión integral de los proyectos tecnológicos, contemplando tanto las necesidades del negocio como la experiencia del usuario final.</p>
+            <p>Más allá del desarrollo, cuento con experiencia en auditoría y revisión de código, lo que me permite identificar cuellos de botella, proponer mejoras de rendimiento y optimizar procesos para reducir costos de infraestructura y mantenimiento.</p>
+
+            <div class="section-title">EXPERIENCIA LABORAL</div>
+
+            <div class="job">
+                <div class="job-left">
+                    oct. 2026 - actualidad
+                    <div class="job-tech" style="font-size: 0.9em; color: #666; bottom: 0px;">
+                        React | .NET 8 | TypeScript | SQL Server | Vercel | Firebase
+                    </div>
+                </div>
+                <div class="job-right">
+                    <div class="job-title">Desarrollador Independiente, Freelance - Ensenada, B.C.</div>
+                    <a href="https://siga-xi-lovat.vercel.app/" class="job-links" target="_blank">https://siga-xi-lovat.vercel.app/</a>
+                    <div class="job-desc"><span>Responsabilidades:</span> Desarrollo de aplicaciones web e interfaces con React, TypeScript y Tailwind CSS.
+                        Integración de APIs RESTful con soporte offline y multiples servicios como STRIPE y CS FACTURACION.</div>
+                    <div class="job-achievements"><span>Logros Clave:</span> Reducción en <b>67%</b> la espera para la presentación de facturas y la entrega de productos. Implementación de Redux y React Hook-Form. Ejecuté auditorías de código y optimización de sistemas con React, .NET 8 y SQL Server, <b>mejorando el rendimiento
+                        general en un 30%</b></div>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-left">
+                    oct. 2024 - oct. 2026
+                    <div class="job-tech" style="font-size: 0.9em; color: #666; bottom: 0px;">React | .NET 8 | TypeScript | SQL Server | Ionic | Node.js | Python | Vercel | Firebase</div>
+                </div>
+                <div class="job-right">
+                    <div class="job-title">Full Stack Developer, Mercado Liz - Ensenada, B.C.</div>
+                    <a href="https://mercadosliz.com" class="job-links" target="_blank">https://mercadosliz.com</a>
+                    <a href="https://pick-up.mercadosliz.com/" class="job-links" target="_blank">https://pick-up.mercadosliz.com/</a>
+                    <a href="https://admin.mercadosliz.com" class="job-links" target="_blank">https://admin.mercadosliz.com</a> </br>
+                    <a href="https://play.google.com/store/apps/details?id=com.eusebiodev.pickupliz&hl=es_VE" class="job-links" target="_blank">APP: Mercado Liz Pick Up</a>
+                    <div class="job-desc"><span>Responsabilidades:</span> Arquitectura y desarrollo del ecosistema digital interno de la empresa. Migración de sistemas heredados hacia tecnologías modernas. Gestión de bases de datos SQL Server.</div>
+                    <div class="job-achievements"><span>Logros Clave:</span> Implementación de sistemas modernos para monitoreo en tiempo real de ventas, compras, inventarios e inventario con .NET 8 + React. Desarrollo y publicación de la app móvil de venta online Pickup LiZ (Google Play) con Ionic + React + .NET 8, junto con el sitio pick-up.mercadosliz.com, <b>aumentando la eficiencia operativa y las ventas digitales en un 25%</b>.</div>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-left">
+                    oct. 2023 - jul. 2024
+                <div class="job-tech" style="font-size: 0.9em; color: #666; bottom: 0px;">React | TypeScript | Next.js | Scrum</div>
+                </div>
+                <div class="job-right">
+                    <div class="job-title">Front-End Developer, Devclimbers - Ensenada, B.C.</div>
+                    <a href="https://devclimbers.com" class="job-links" target="_blank">https://devclimbers.com</a> </br>
+                    <a href="https://www.cttauctions.com/" class="job-links" target="_blank">https://www.cttauctions.com/</a>
+                    <div class="job-desc"><span>Responsabilidades:</span> Desarrollo de interfaces UI reutilizables y React con TypeScript. Implementación de capas de seguridad en cliente.</div>
+                    <div class="job-achievements"><span>Logros Clave:</span> Lanzamiento de productos web con cero incidencias críticas en producción. Estandarización de componentes visuales reduciendo tiempo de desarrollo en un <b>20%</b>.</div>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-left">
+                    ago. 2021 - may. 2023
+                    <div class="job-tech" style="font-size: 0.9em; color: #666; bottom: 0px;">Ionic | React | TypeScript</div>
+                </div>
+                <div class="job-right">
+                    <div class="job-title">Mobile Developer, Lennken Group - Ciudad de México (Remoto)</div>
+                    <a href="https://lennken.com" class="job-links" target="_blank">https://lennken.com</a></br>
+                    <a href="https://play.google.com/store/apps/details?id=com.lennken.feldbit&hl=es_VE" class="job-links" target="_blank">APP: eXurvey</a>
+                    <div class="job-desc"><span>Responsabilidades:</span> Desarrollo de apps híbridas con Ionic, React y TypeScript. Integración de APIs RESTful con soporte offline.</div>
+                    <div class="job-achievements"><span>Logros Clave:</span> Adaptación de código base para despliegue simultáneo en iOS y Android, reduciendo costos de desarrollo móvil en un <b>40%</b>. Implementación de Redux y React Hook-Form.</div>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-left">
+                    abr. 2021 - jul. 2021
+                    <div class="job-tech" style="font-size: 0.9em; color: #666; bottom: 0px;">Ionic | Angular | TypeScript | Firebase | MongoDB</div>
+                </div>
+                <div class="job-right">
+                    <div class="job-title">Mobile Developer, Momoxpam - Ensenada, B.C. (Remoto)</div>
+                    <div class="job-desc"><span>Responsabilidades:</span> Desarrollo de aplicaciones móviles híbridas con Ionic y React para venta y gestión de productos en una farmacia.</div>
+                    <div class="job-achievements"><span>Logros Clave:</span> Desarrollo exitoso de una aplicación móvil para la gestión de productos en una farmacia, mejorando la eficiencia operativa en un <b>30%</b>.</div>
+                    
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-left">
+                    mar. 2019 - dic. 2020
+                    <div class="job-tech" style="font-size: 0.9em; color: #666; bottom: 0px;">PHP | MySQL</div>
+                </div>
+                <div class="job-right">
+                    <div class="job-title">Jr. Web Developer, Factory 1 - Ensenada, B.C.</div>
+                    <a href="https://factory1fp.com/" class="job-links" target="_blank">https://factory1fp.com/</a>
+                    <div class="job-desc"><span>Responsabilidades:</span> Desarrollo de módulos internos para control de calidad. Diseño de bases de datos SQL Server para reportes.</div>
+                    <div class="job-achievements"><span>Logros Clave:</span> Automatización de documentos PDF y Excel (ahorro de 10 horas/semana), <b>reduciendo el tiempo de procesamiento de datos en un 50%</b>. Aplicación rigurosa de principios SOLID y POO.</div>
+                </div>
+            </div>
+
+            <div class="section-title">FORMACIÓN</div>
+            <!-- <div class="education-item">
+                <div class="edu-left">2022 - 2024</div>
+                <div class="edu-right">
+                    <div class="edu-title">Ingeniería en Sistemas Computacionales, UTEL Universidad</div>
+                    <div>En línea - Estatus: Pausada</div>
+                </div>
+            </div> -->
+            <div class="education-item">
+                <div class="edu-left">2017 - 2020</div>
+                <div class="edu-right">
+                    <div class="edu-title">Carrera Técnica en Programación, CECYTE B.C. - Ensenada</div>
+                    <div>Título Obtenido</div>
+                </div>
+            </div>
+
+            <div class="section-title">HABILIDADES</div>
+            <div class="skills-grid">
+                <div class="skill-row">
+                    <div class="skill-label">Tech Stack Core</div>
+                    <div class="skill-values">React • .NET 8 • TypeScript • SQL Server • Ionic • Node.js • Python</div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-label">Especialidad (Diario)</div>
+                    <div class="skill-values">React (Experimentado) • TypeScript (Experimentado) • Next.js (Experimentado) • .NET 8 (Experimentado) • SQL Server (Experimentado)</div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-label">Flujo (Recientes)</div>
+                    <div class="skill-values">Node.js (Experimentado) • Ionic (Experimentado) • MongoDB (Experimentado) • Firebase (Experimentado) • Python (Experimentado)</div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-label">Diseño</div>
+                    <div class="skill-values">CSS • SCSS • Tailwind CSS • Bootstrap</div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-label">Legacy / Soporte</div>
+                    <div class="skill-values">PHP • Java • MySQL • Mantenimiento y Migración</div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-label">Herramientas</div>
+                    <div class="skill-values">APIs RESTful • Git/GitHub • Metodologías Agiles (Scrum) • Testing Automatizado (Jest) • CI/CD (Vercel/Firebase)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
