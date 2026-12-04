@@ -5,7 +5,7 @@ import { SvgPdf } from "../../assets/pdf";
 // Cambia aquí y toda la página se actualiza.
 const PROFILE = {
     birthDate: new Date(2002, 11, 20), // 20 dic 2002
-    careerStart: new Date(2018, 0, 1), // ene 2018 — inicio en desarrollo (ajústalo si prefieres mar 2019)
+    careerStart: new Date(2019, 2, 1), // mar 2019 — inicio en desarrollo (ajústalo si prefieres mar 2019)
     email: "juanerpgr@gmail.com",
     cvPath: "./documents/cve.pdf",
 } as const;
