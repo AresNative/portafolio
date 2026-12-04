@@ -66,26 +66,26 @@ export default function Blog() {
     });
 
     return (
-        <main className="min-h-screen bg-gradient-to-br from-gray-900 to-black py-8">
+        <main className="min-h-screen bg-gradient-to-br from-gray-50 dark:from-gray-900 to-gray-100 dark:to-black py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <header className="text-center mb-12">
-                    <h1 className="text-4xl lg:text-5xl font-bold text-white mb-4">
+                    <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
                         Blog{" "}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 dark:from-cyan-400 to-purple-600 dark:to-purple-400">
                             Personal
                         </span>
                     </h1>
-                    <p className="text-gray-400 text-lg max-w-3xl mx-auto">
+                    <p className="text-gray-600 dark:text-gray-400 text-lg max-w-3xl mx-auto">
                         Experiencias, aprendizajes y reflexiones sobre desarrollo web y tecnología.
                     </p>
                 </header>
 
                 {error && (
                     <div className="mb-6 flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
-                        <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
+                        <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
                         <div>
-                            <p className="text-red-300 font-medium">Error cargando posts</p>
-                            <p className="text-red-200/80 text-sm font-mono mt-1 break-all">
+                            <p className="text-red-700 dark:text-red-300 font-medium">Error cargando posts</p>
+                            <p className="text-red-800/80 dark:text-red-200/80 text-sm font-mono mt-1 break-all">
                                 {error}
                             </p>
                         </div>
@@ -100,7 +100,7 @@ export default function Blog() {
                             placeholder="Buscar artículos..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="w-full pl-10 pr-4 py-3 bg-gray-800/50 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                            className="w-full pl-10 pr-4 py-3 bg-white shadow-sm dark:shadow-none dark:bg-gray-800/50 border border-gray-200 dark:border-white/10 rounded-xl text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-500"
                         />
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -109,8 +109,8 @@ export default function Blog() {
                                 key={c}
                                 onClick={() => setCategory(c)}
                                 className={`px-4 py-2 rounded-full text-sm font-medium transition ${category === c
-                                        ? "bg-gradient-to-r from-cyan-500 to-purple-500 text-white"
-                                        : "bg-gray-800/50 border border-white/10 text-gray-300 hover:bg-gray-700/50"
+                                    ? "bg-gradient-to-r from-cyan-500 to-purple-500 text-white"
+                                    : "bg-white shadow-sm dark:shadow-none dark:bg-gray-800/50 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700/50"
                                     }`}
                             >
                                 {c === "all" ? "Todos" : c}
@@ -120,11 +120,11 @@ export default function Blog() {
                 </div>
 
                 {loading ? (
-                    <p className="text-center text-gray-400 py-20">Cargando artículos...</p>
+                    <p className="text-center text-gray-600 dark:text-gray-400 py-20">Cargando artículos...</p>
                 ) : filtered.length === 0 ? (
                     <div className="text-center py-20">
                         <BookOpen className="w-16 h-16 text-gray-600 mx-auto mb-4" />
-                        <p className="text-gray-400">
+                        <p className="text-gray-600 dark:text-gray-400">
                             {posts.length === 0
                                 ? "No hay artículos publicados todavía."
                                 : "Ningún artículo coincide con tu búsqueda."}
@@ -149,7 +149,7 @@ export default function Blog() {
                         {filtered.map((post) => (
                             <article
                                 key={post.id}
-                                className="group bg-gray-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 hover:border-cyan-400/30 hover:shadow-2xl transition-all"
+                                className="group bg-white dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10 hover:border-cyan-400/30 hover:shadow-2xl transition-all"
                             >
                                 {post.coverImageUrl && (
                                     <div className="relative h-48 overflow-hidden">
@@ -164,7 +164,7 @@ export default function Blog() {
                                     </div>
                                 )}
                                 <div className="p-6">
-                                    <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400 mb-3">
+                                    <div className="flex flex-wrap items-center gap-3 text-xs text-gray-600 dark:text-gray-400 mb-3">
                                         <span className="flex items-center gap-1">
                                             <User className="w-3.5 h-3.5" /> {post.authorName}
                                         </span>
@@ -176,17 +176,17 @@ export default function Blog() {
                                             <Clock className="w-3.5 h-3.5" /> {post.readTimeMin} min
                                         </span>
                                     </div>
-                                    <h3 className="text-xl font-bold text-white mb-2 line-clamp-2">
+                                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
                                         {post.title}
                                     </h3>
-                                    <p className="text-gray-400 text-sm mb-4 line-clamp-3">
+                                    <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-3">
                                         {post.excerpt}
                                     </p>
                                     <div className="flex flex-wrap gap-2 mb-4">
                                         {post.tags.map((t) => (
                                             <span
                                                 key={t}
-                                                className="px-2 py-0.5 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300"
+                                                className="px-2 py-0.5 bg-gray-900/5 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-full text-xs text-gray-700 dark:text-gray-300"
                                             >
                                                 {t}
                                             </span>
@@ -194,7 +194,7 @@ export default function Blog() {
                                     </div>
                                     <Link
                                         to={`/blog/${post.slug}`}
-                                        className="text-cyan-400 hover:text-cyan-300 font-medium text-sm"
+                                        className="text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 font-medium text-sm"
                                     >
                                         Leer más →
                                     </Link>

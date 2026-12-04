@@ -1,28 +1,35 @@
 import { useEffect, useState } from "react";
+import type { ChangeEvent as ReactChangeEvent } from "react";
 
-type ChangeEvent = React.ChangeEvent<HTMLInputElement>;
-
+type ChangeEvent = ReactChangeEvent<HTMLInputElement>;
 type Theme = "light" | "dark";
-
 type useThemeReturn = [Theme, (e: ChangeEvent) => void];
 
-export const useTheme = (initialTheme: Theme): useThemeReturn => {
-    // Intenta obtener el tema almacenado en localStorage, si no existe, usa el tema inicial.
-    const storedTheme = localStorage.getItem("theme") as Theme || initialTheme;
+// 1) localStorage  2) preferencia del sistema  3) tema inicial recibido
+const getInitialTheme = (fallback: Theme): Theme => {
+    try {
+        const stored = localStorage.getItem("theme");
+        if (stored === "light" || stored === "dark") return stored;
+    } catch { /* localStorage no disponible */ }
 
-    const [theme, setTheme] = useState<Theme>(storedTheme);
+    if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) return "dark";
+    return fallback;
+};
+
+export const useTheme = (initialTheme: Theme): useThemeReturn => {
+    const [theme, setTheme] = useState<Theme>(() => getInitialTheme(initialTheme));
 
     const handleChange = (e: ChangeEvent) => {
-        const newTheme = e.target.checked ? "dark" : "light";
+        const newTheme: Theme = e.target.checked ? "dark" : "light";
         setTheme(newTheme);
-
-        // Guarda el tema seleccionado en localStorage.
-        localStorage.setItem("theme", newTheme);
+        try { localStorage.setItem("theme", newTheme); } catch { /* ignore */ }
     };
 
     useEffect(() => {
-        // Actualiza el atributo de data-theme en el body para cambiar el tema.
-        document.body.setAttribute("data-theme", theme);
+        // En <html> (no en <body>) para que Tailwind `dark:` también funcione en el propio body
+        const root = document.documentElement;
+        root.setAttribute("data-theme", theme);
+        root.style.colorScheme = theme;
     }, [theme]);
 
     return [theme, handleChange];

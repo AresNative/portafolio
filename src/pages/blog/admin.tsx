@@ -14,6 +14,7 @@ import {
 import { Save, Trash2, Edit, Eye, EyeOff } from "lucide-react";
 // Ajustado a rutas reales
 import { db } from "../../services/firebase";
+import { useCurrentTheme } from "../../hooks/useCurrentTheme";
 import { useAdminAuth } from "../../hooks/useAdminAuth";
 import { type BlogPost, type BlogPostInput } from "./types";
 
@@ -32,6 +33,7 @@ const EMPTY: BlogPostInput = {
 };
 
 export default function AdminBlog() {
+    const theme = useCurrentTheme();
     const { user, loading, error, login, isAdmin } = useAdminAuth();
     const [posts, setPosts] = useState<BlogPost[]>([]);
     const [draft, setDraft] = useState<BlogPostInput>(EMPTY);
@@ -55,23 +57,23 @@ export default function AdminBlog() {
     }, [isAdmin]);
 
     if (loading) {
-        return <p className="text-white text-center py-20">Comprobando sesión...</p>;
+        return <p className="text-gray-900 dark:text-white text-center py-20">Comprobando sesión...</p>;
     }
 
     if (!isAdmin) {
         return (
-            <main className="min-h-screen bg-gradient-to-br from-gray-900 to-black flex items-center justify-center p-4">
-                <div className="bg-gray-800/50 backdrop-blur-sm rounded-3xl p-8 border border-white/10 max-w-md w-full text-center">
-                    <h1 className="text-2xl font-bold text-white mb-2">
+            <main className="min-h-screen bg-gradient-to-br from-gray-50 dark:from-gray-900 to-gray-100 dark:to-black flex items-center justify-center p-4">
+                <div className="bg-white shadow-sm dark:shadow-none dark:bg-gray-800/50 backdrop-blur-sm rounded-3xl p-8 border border-gray-200 dark:border-white/10 max-w-md w-full text-center">
+                    <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
                         Panel de Administración
                     </h1>
-                    <p className="text-gray-400 mb-6">
+                    <p className="text-gray-600 dark:text-gray-400 mb-6">
                         Inicia sesión con tu cuenta de Google autorizada.
                     </p>
-                    {error && <p className="text-red-400 text-sm mb-4">{error}</p>}
+                    {error && <p className="text-red-600 dark:text-red-400 text-sm mb-4">{error}</p>}
                     <button
                         onClick={login}
-                        className="w-full px-6 py-3 bg-white text-gray-900 font-semibold rounded-xl hover:bg-gray-100 transition flex items-center justify-center gap-3"
+                        className="w-full px-6 py-3 bg-white text-gray-900 font-semibold rounded-xl border border-gray-300 dark:border-transparent hover:bg-gray-100 transition flex items-center justify-center gap-3"
                     >
                         <GoogleIcon />
                         Continuar con Google
@@ -154,18 +156,18 @@ export default function AdminBlog() {
     };
 
     return (
-        <main className="min-h-screen bg-gradient-to-br from-gray-900 to-black py-8">
+        <main className="min-h-screen bg-gradient-to-br from-gray-50 dark:from-gray-900 to-gray-100 dark:to-black py-8">
             <div className="max-w-6xl mx-auto px-4">
                 <div className="flex items-center justify-between mb-8">
                     <div>
-                        <h1 className="text-2xl font-bold text-white">Panel de Blog</h1>
-                        <p className="text-sm text-gray-400">{user?.email}</p>
+                        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Panel de Blog</h1>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">{user?.email}</p>
                     </div>
                 </div>
 
                 <div className="grid lg:grid-cols-2 gap-6">
-                    <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-white/10 space-y-4">
-                        <h2 className="text-lg font-semibold text-white">
+                    <div className="bg-white shadow-sm dark:shadow-none dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-200 dark:border-white/10 space-y-4">
+                        <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
                             {editingId ? "Editar artículo" : "Nuevo artículo"}
                         </h2>
 
@@ -175,7 +177,7 @@ export default function AdminBlog() {
                             onChange={(e) =>
                                 setDraft((d) => ({ ...d, title: e.target.value }))
                             }
-                            className="w-full px-4 py-2 bg-gray-900/50 border border-white/10 rounded-lg text-white"
+                            className="w-full px-4 py-2 bg-gray-100 dark:bg-gray-900/50 border border-gray-200 dark:border-white/10 rounded-lg text-gray-900 dark:text-white"
                         />
                         <input
                             placeholder="Slug (opcional, se genera del título)"
@@ -183,7 +185,7 @@ export default function AdminBlog() {
                             onChange={(e) =>
                                 setDraft((d) => ({ ...d, slug: e.target.value }))
                             }
-                            className="w-full px-4 py-2 bg-gray-900/50 border border-white/10 rounded-lg text-white text-sm"
+                            className="w-full px-4 py-2 bg-gray-100 dark:bg-gray-900/50 border border-gray-200 dark:border-white/10 rounded-lg text-gray-900 dark:text-white text-sm"
                         />
                         <textarea
                             placeholder="Resumen (excerpt)"
@@ -192,7 +194,7 @@ export default function AdminBlog() {
                                 setDraft((d) => ({ ...d, excerpt: e.target.value }))
                             }
                             rows={2}
-                            className="w-full px-4 py-2 bg-gray-900/50 border border-white/10 rounded-lg text-white text-sm"
+                            className="w-full px-4 py-2 bg-gray-100 dark:bg-gray-900/50 border border-gray-200 dark:border-white/10 rounded-lg text-gray-900 dark:text-white text-sm"
                         />
                         <div className="grid grid-cols-2 gap-3">
                             <input
@@ -201,7 +203,7 @@ export default function AdminBlog() {
                                 onChange={(e) =>
                                     setDraft((d) => ({ ...d, category: e.target.value }))
                                 }
-                                className="px-4 py-2 bg-gray-900/50 border border-white/10 rounded-lg text-white text-sm"
+                                className="px-4 py-2 bg-gray-100 dark:bg-gray-900/50 border border-gray-200 dark:border-white/10 rounded-lg text-gray-900 dark:text-white text-sm"
                             />
                             <input
                                 placeholder="Tags (separados por coma)"
@@ -215,7 +217,7 @@ export default function AdminBlog() {
                                             .filter(Boolean),
                                     }))
                                 }
-                                className="px-4 py-2 bg-gray-900/50 border border-white/10 rounded-lg text-white text-sm"
+                                className="px-4 py-2 bg-gray-100 dark:bg-gray-900/50 border border-gray-200 dark:border-white/10 rounded-lg text-gray-900 dark:text-white text-sm"
                             />
                         </div>
                         <input
@@ -224,10 +226,10 @@ export default function AdminBlog() {
                             onChange={(e) =>
                                 setDraft((d) => ({ ...d, coverImageUrl: e.target.value }))
                             }
-                            className="w-full px-4 py-2 bg-gray-900/50 border border-white/10 rounded-lg text-white text-sm"
+                            className="w-full px-4 py-2 bg-gray-100 dark:bg-gray-900/50 border border-gray-200 dark:border-white/10 rounded-lg text-gray-900 dark:text-white text-sm"
                         />
 
-                        <div data-color-mode="dark">
+                        <div data-color-mode={theme}>
                             <MDEditor
                                 value={draft.content}
                                 onChange={(v) =>
@@ -238,7 +240,7 @@ export default function AdminBlog() {
                         </div>
 
                         <div className="flex items-center justify-between pt-2">
-                            <label className="flex items-center gap-2 text-sm text-gray-300">
+                            <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
                                 <input
                                     type="checkbox"
                                     checked={draft.published}
@@ -255,7 +257,7 @@ export default function AdminBlog() {
                                 {editingId && (
                                     <button
                                         onClick={reset}
-                                        className="px-4 py-2 text-gray-400 hover:text-white text-sm"
+                                        className="px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white text-sm"
                                     >
                                         Cancelar
                                     </button>
@@ -276,8 +278,8 @@ export default function AdminBlog() {
                         </div>
                     </div>
 
-                    <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
-                        <h2 className="text-lg font-semibold text-white mb-4">
+                    <div className="bg-white shadow-sm dark:shadow-none dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-200 dark:border-white/10">
+                        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
                             Artículos ({posts.length})
                         </h2>
                         <ul className="space-y-3 max-h-[70vh] overflow-y-auto pr-1">
@@ -289,19 +291,19 @@ export default function AdminBlog() {
                             {posts.map((p) => (
                                 <li
                                     key={p.id}
-                                    className="flex items-start justify-between gap-3 p-3 bg-gray-900/40 rounded-xl border border-white/5"
+                                    className="flex items-start justify-between gap-3 p-3 bg-gray-100 dark:bg-gray-900/40 rounded-xl border border-gray-100 dark:border-white/5"
                                 >
                                     <div className="min-w-0">
-                                        <p className="font-medium text-white truncate">
+                                        <p className="font-medium text-gray-900 dark:text-white truncate">
                                             {p.title}
                                         </p>
-                                        <p className="text-xs text-gray-400 flex items-center gap-2 mt-1">
+                                        <p className="text-xs text-gray-600 dark:text-gray-400 flex items-center gap-2 mt-1">
                                             {p.published ? (
-                                                <span className="flex items-center gap-1 text-emerald-400">
+                                                <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
                                                     <Eye className="w-3 h-3" /> Publicado
                                                 </span>
                                             ) : (
-                                                <span className="flex items-center gap-1 text-yellow-400">
+                                                <span className="flex items-center gap-1 text-yellow-600 dark:text-yellow-400">
                                                     <EyeOff className="w-3 h-3" /> Borrador
                                                 </span>
                                             )}
@@ -311,14 +313,14 @@ export default function AdminBlog() {
                                     <div className="flex gap-1 flex-shrink-0">
                                         <button
                                             onClick={() => handleEdit(p)}
-                                            className="p-2 text-cyan-400 hover:bg-cyan-500/10 rounded-lg"
+                                            className="p-2 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/10 rounded-lg"
                                             aria-label="Editar"
                                         >
                                             <Edit className="w-4 h-4" />
                                         </button>
                                         <button
                                             onClick={() => handleDelete(p.id)}
-                                            className="p-2 text-red-400 hover:bg-red-500/10 rounded-lg"
+                                            className="p-2 text-red-600 dark:text-red-400 hover:bg-red-500/10 rounded-lg"
                                             aria-label="Eliminar"
                                         >
                                             <Trash2 className="w-4 h-4" />

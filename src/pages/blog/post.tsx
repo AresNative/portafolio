@@ -37,28 +37,28 @@ export default function BlogPostPage() {
     }, [slug]);
 
     if (loading) {
-        return <p className="text-white text-center py-20">Cargando...</p>;
+        return <p className="text-gray-900 dark:text-white text-center py-20">Cargando...</p>;
     }
 
     if (!post) {
         return (
-            <div className="min-h-screen bg-gray-900 flex flex-col items-center justify-center">
-                <p className="text-white text-xl mb-4">Artículo no encontrado.</p>
-                <Link to="/blog" className="text-cyan-400 hover:underline">Volver al blog</Link>
+            <div className="min-h-screen bg-white dark:bg-gray-900 flex flex-col items-center justify-center">
+                <p className="text-gray-900 dark:text-white text-xl mb-4">Artículo no encontrado.</p>
+                <Link to="/blog" className="text-cyan-600 dark:text-cyan-400 hover:underline">Volver al blog</Link>
             </div>
         );
     }
 
     return (
-        <main className="min-h-screen bg-gray-900 py-12 px-4">
-            <article className="max-w-3xl mx-auto prose prose-invert prose-cyan">
-                <Link to="/blog" className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 text-sm no-underline mb-8">
+        <main className="min-h-screen bg-white dark:bg-gray-900 py-12 px-4">
+            <article className="max-w-3xl mx-auto prose dark:prose-invert prose-cyan">
+                <Link to="/blog" className="inline-flex items-center gap-2 text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 text-sm no-underline mb-8">
                     <ArrowLeft className="w-4 h-4" /> Volver a los artículos
                 </Link>
 
-                <h1 className="text-4xl font-bold text-white mb-4">{post.title}</h1>
+                <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">{post.title}</h1>
 
-                <div className="flex items-center gap-4 text-gray-400 text-sm mb-8 pb-8 border-b border-white/10">
+                <div className="flex items-center gap-4 text-gray-600 dark:text-gray-400 text-sm mb-8 pb-8 border-b border-gray-200 dark:border-white/10">
                     <span>Por {post.authorName}</span>
                     <span>•</span>
                     <span>{toDateString(post.createdAt)}</span>

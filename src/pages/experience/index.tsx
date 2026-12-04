@@ -174,15 +174,15 @@ const AWARDS = [
 const TYPE_CONFIG: Record<ExpType, { label: string; color: string }> = {
     "full-time": {
         label: "Tiempo completo",
-        color: "bg-blue-500/20 text-blue-300 border-blue-400/30",
+        color: "bg-blue-500/20 text-blue-700 dark:text-blue-300 border-blue-400/30",
     },
     contract: {
         label: "Contrato",
-        color: "bg-purple-500/20 text-purple-300 border-purple-400/30",
+        color: "bg-purple-500/20 text-purple-700 dark:text-purple-300 border-purple-400/30",
     },
     academic: {
         label: "Académico",
-        color: "bg-amber-500/20 text-amber-300 border-amber-400/30",
+        color: "bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-400/30",
     },
 };
 
@@ -201,13 +201,13 @@ function ExperienceCard({ exp }: { exp: ExperienceItem }) {
 
             {/* Punto timeline */}
             <div
-                className={`absolute left-4 top-8 w-4 h-4 rounded-full ring-4 ring-gray-900 z-10 ${exp.current
-                        ? "bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.8)] animate-pulse"
-                        : "bg-gradient-to-r from-cyan-400 to-purple-500"
+                className={`absolute left-4 top-8 w-4 h-4 rounded-full ring-4 ring-gray-100 dark:ring-gray-900 z-10 ${exp.current
+                    ? "bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.8)] animate-pulse"
+                    : "bg-gradient-to-r from-cyan-400 to-purple-500"
                     }`}
             />
 
-            <div className="ml-12 bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-cyan-400/30 hover:shadow-2xl transition-all duration-300">
+            <div className="ml-12 bg-white dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-200 dark:border-white/10 hover:border-cyan-400/30 hover:shadow-2xl transition-all duration-300">
                 {/* Header */}
                 <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-4">
                     <div className="flex-1">
@@ -216,10 +216,10 @@ function ExperienceCard({ exp }: { exp: ExperienceItem }) {
                                 <Briefcase className="w-5 h-5 text-white" />
                             </div>
                             <div className="min-w-0">
-                                <h3 className="text-xl font-bold text-white truncate">
+                                <h3 className="text-xl font-bold text-gray-900 dark:text-white truncate">
                                     {exp.title}
                                 </h3>
-                                <p className="text-sm text-gray-400">{exp.position}</p>
+                                <p className="text-sm text-gray-600 dark:text-gray-400">{exp.position}</p>
                             </div>
                         </div>
 
@@ -230,7 +230,7 @@ function ExperienceCard({ exp }: { exp: ExperienceItem }) {
                                 {TYPE_CONFIG[exp.type].label}
                             </span>
                             {exp.current && (
-                                <span className="inline-flex items-center gap-1 px-2 py-1 bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-medium rounded-full">
+                                <span className="inline-flex items-center gap-1 px-2 py-1 bg-emerald-500/20 border border-emerald-400/30 text-emerald-700 dark:text-emerald-300 text-xs font-medium rounded-full">
                                     <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full" />
                                     Actual
                                 </span>
@@ -240,15 +240,15 @@ function ExperienceCard({ exp }: { exp: ExperienceItem }) {
 
                     {/* Metadata */}
                     <div className="flex flex-col items-start lg:items-end gap-1.5 text-sm flex-shrink-0">
-                        <div className="flex items-center gap-2 text-gray-200">
-                            <Calendar className="w-4 h-4 text-cyan-400" />
+                        <div className="flex items-center gap-2 text-gray-800 dark:text-gray-200">
+                            <Calendar className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                             <span className="font-medium">{exp.period}</span>
                         </div>
-                        <div className="flex items-center gap-2 text-gray-400">
+                        <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
                             <Clock className="w-4 h-4" />
                             <span>{exp.duration}</span>
                         </div>
-                        <div className="flex items-center gap-2 text-gray-400">
+                        <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
                             <MapPin className="w-4 h-4" />
                             <span>{exp.location}</span>
                         </div>
@@ -257,7 +257,7 @@ function ExperienceCard({ exp }: { exp: ExperienceItem }) {
 
                 {/* Description */}
                 <p
-                    className={`text-gray-300 leading-relaxed mb-4 ${isExpanded ? "" : "line-clamp-2"
+                    className={`text-gray-700 dark:text-gray-300 leading-relaxed mb-4 ${isExpanded ? "" : "line-clamp-2"
                         }`}
                 >
                     {exp.description}
@@ -266,7 +266,7 @@ function ExperienceCard({ exp }: { exp: ExperienceItem }) {
                 {/* Tech + Achievements */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
                     <div>
-                        <h5 className="text-xs font-semibold text-cyan-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <h5 className="text-xs font-semibold text-cyan-700 dark:text-cyan-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                             <Code className="w-3.5 h-3.5" />
                             Tecnologías
                         </h5>
@@ -274,7 +274,7 @@ function ExperienceCard({ exp }: { exp: ExperienceItem }) {
                             {visibleTech.map((tech) => (
                                 <span
                                     key={tech}
-                                    className="px-2 py-1 bg-white/5 border border-white/10 text-gray-200 rounded text-xs"
+                                    className="px-2 py-1 bg-gray-900/5 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-800 dark:text-gray-200 rounded text-xs"
                                 >
                                     {tech}
                                 </span>
@@ -282,7 +282,7 @@ function ExperienceCard({ exp }: { exp: ExperienceItem }) {
                             {hasMoreTech && (
                                 <button
                                     onClick={() => setShowAllTech(!showAllTech)}
-                                    className="px-2 py-1 bg-white/5 border border-white/10 text-cyan-300 hover:text-cyan-200 rounded text-xs font-medium transition"
+                                    className="px-2 py-1 bg-gray-900/5 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-cyan-700 dark:text-cyan-300 hover:text-cyan-800 dark:hover:text-cyan-200 rounded text-xs font-medium transition"
                                 >
                                     {showAllTech ? "Ver menos" : `+${exp.technologies.length - 5}`}
                                 </button>
@@ -291,7 +291,7 @@ function ExperienceCard({ exp }: { exp: ExperienceItem }) {
                     </div>
 
                     <div>
-                        <h5 className="text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <h5 className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                             <Award className="w-3.5 h-3.5" />
                             Logros
                         </h5>
@@ -299,7 +299,7 @@ function ExperienceCard({ exp }: { exp: ExperienceItem }) {
                             {exp.achievements.map((a) => (
                                 <div key={a} className="flex items-start gap-2">
                                     <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 flex-shrink-0" />
-                                    <span className="text-xs text-gray-300">{a}</span>
+                                    <span className="text-xs text-gray-700 dark:text-gray-300">{a}</span>
                                 </div>
                             ))}
                         </div>
@@ -307,10 +307,10 @@ function ExperienceCard({ exp }: { exp: ExperienceItem }) {
                 </div>
 
                 {/* Footer */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-gray-200 dark:border-white/10">
                     <button
                         onClick={() => setIsExpanded(!isExpanded)}
-                        className="text-sm text-cyan-400 hover:text-cyan-300 font-medium flex items-center gap-1 transition"
+                        className="text-sm text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 font-medium flex items-center gap-1 transition"
                         aria-expanded={isExpanded}
                     >
                         {isExpanded ? "Ver menos" : "Ver más detalles"}
@@ -327,7 +327,7 @@ function ExperienceCard({ exp }: { exp: ExperienceItem }) {
                                 href={link.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-xs font-medium text-gray-200 transition"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-900/5 dark:bg-white/5 hover:bg-gray-900/5 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10 rounded-lg text-xs font-medium text-gray-800 dark:text-gray-200 transition"
                             >
                                 <ExternalLink className="w-3.5 h-3.5" />
                                 {link.label}
@@ -337,7 +337,7 @@ function ExperienceCard({ exp }: { exp: ExperienceItem }) {
                             <a
                                 href={exp.recommendation.url}
                                 download
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 rounded-lg text-xs font-medium text-emerald-300 transition"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 rounded-lg text-xs font-medium text-emerald-700 dark:text-emerald-300 transition"
                             >
                                 <Download className="w-3.5 h-3.5" />
                                 {exp.recommendation.label}
@@ -353,37 +353,37 @@ function ExperienceCard({ exp }: { exp: ExperienceItem }) {
 // ---------- Vista principal ----------
 function Experience() {
     return (
-        <main className="min-h-screen bg-gradient-to-br from-gray-900 to-black py-8">
+        <main className="min-h-screen bg-gradient-to-br from-gray-50 dark:from-gray-900 to-gray-100 dark:to-black py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
                 {/* Header */}
                 <header className="mb-12">
                     <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
                         <div>
-                            <h1 className="text-3xl lg:text-4xl font-bold text-white mb-3">
+                            <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-3">
                                 Experiencia{" "}
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 dark:from-cyan-400 to-purple-600 dark:to-purple-400">
                                     Profesional
                                 </span>
                             </h1>
-                            <p className="text-gray-400 text-lg">
+                            <p className="text-gray-600 dark:text-gray-400 text-lg">
                                 +{YEARS_OF_EXPERIENCE} años transformando ideas en soluciones digitales
                             </p>
                         </div>
 
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                             {[
-                                { value: `+${YEARS_OF_EXPERIENCE}`, label: "Años", color: "text-cyan-300" },
-                                { value: "6", label: "Posiciones", color: "text-purple-300" },
-                                { value: "25+", label: "Tecnologías", color: "text-pink-300" },
-                                { value: "3", label: "Reconocimientos", color: "text-emerald-300" },
+                                { value: `+${YEARS_OF_EXPERIENCE}`, label: "Años", color: "text-cyan-700 dark:text-cyan-300" },
+                                { value: "6", label: "Posiciones", color: "text-purple-700 dark:text-purple-300" },
+                                { value: "25+", label: "Tecnologías", color: "text-pink-700 dark:text-pink-300" },
+                                { value: "3", label: "Reconocimientos", color: "text-emerald-700 dark:text-emerald-300" },
                             ].map((s) => (
                                 <div
                                     key={s.label}
-                                    className="bg-gray-800/50 backdrop-blur-sm rounded-xl p-4 text-center border border-white/10"
+                                    className="bg-white shadow-sm dark:shadow-none dark:bg-gray-800/50 backdrop-blur-sm rounded-xl p-4 text-center border border-gray-200 dark:border-white/10"
                                 >
                                     <div className={`text-2xl font-bold ${s.color}`}>{s.value}</div>
-                                    <div className="text-xs text-gray-400 uppercase tracking-wider mt-1">
+                                    <div className="text-xs text-gray-600 dark:text-gray-400 uppercase tracking-wider mt-1">
                                         {s.label}
                                     </div>
                                 </div>
@@ -405,9 +405,9 @@ function Experience() {
                     <aside className="lg:w-1/3">
                         <div className="sticky top-24 space-y-6">
                             {/* Especialidad */}
-                            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
-                                <h3 className="font-semibold text-white mb-4 flex items-center gap-2">
-                                    <Code className="w-5 h-5 text-cyan-400" />
+                            <div className="bg-white shadow-sm dark:shadow-none dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl p-5 border border-gray-200 dark:border-white/10">
+                                <h3 className="font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                                    <Code className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
                                     Especialidad
                                 </h3>
                                 <div className="space-y-4">
@@ -415,21 +415,21 @@ function Experience() {
                                         {
                                             label: "Diario",
                                             items: ["React", "TypeScript", "Next.js", ".NET 8", "SQL Server"],
-                                            color: "bg-cyan-500/15 text-cyan-200 border-cyan-400/30",
+                                            color: "bg-cyan-500/15 text-cyan-800 dark:text-cyan-200 border-cyan-400/30",
                                         },
                                         {
                                             label: "Recientes",
                                             items: ["Node.js", "Ionic", "MongoDB", "Firebase", "Python"],
-                                            color: "bg-purple-500/15 text-purple-200 border-purple-400/30",
+                                            color: "bg-purple-500/15 text-purple-800 dark:text-purple-200 border-purple-400/30",
                                         },
                                         {
                                             label: "Legacy / Soporte",
                                             items: ["PHP", "Java", "MySQL"],
-                                            color: "bg-amber-500/15 text-amber-200 border-amber-400/30",
+                                            color: "bg-amber-500/15 text-amber-800 dark:text-amber-200 border-amber-400/30",
                                         },
                                     ].map((group) => (
                                         <div key={group.label}>
-                                            <p className="text-xs uppercase tracking-wider text-gray-400 mb-2">
+                                            <p className="text-xs uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">
                                                 {group.label}
                                             </p>
                                             <div className="flex flex-wrap gap-1.5">
@@ -448,27 +448,27 @@ function Experience() {
                             </div>
 
                             {/* Impacto */}
-                            <div className="bg-gradient-to-br from-cyan-500/20 to-purple-500/20 rounded-2xl p-5 border border-white/10">
-                                <h3 className="font-semibold text-white mb-4">Impacto medible</h3>
+                            <div className="bg-gradient-to-br from-cyan-500/20 to-purple-500/20 rounded-2xl p-5 border border-gray-200 dark:border-white/10">
+                                <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Impacto medible</h3>
                                 <div className="space-y-3">
                                     {[
-                                        { value: "−67%", label: "Tiempo de facturación (Freelance)", color: "text-cyan-300" },
-                                        { value: "+30%", label: "Rendimiento general (auditoría)", color: "text-purple-300" },
-                                        { value: "+25%", label: "Ventas digitales (Mercado Liz)", color: "text-pink-300" },
-                                        { value: "−40%", label: "Costos móviles (Lennken)", color: "text-emerald-300" },
+                                        { value: "−67%", label: "Tiempo de facturación (Freelance)", color: "text-cyan-700 dark:text-cyan-300" },
+                                        { value: "+30%", label: "Rendimiento general (auditoría)", color: "text-purple-700 dark:text-purple-300" },
+                                        { value: "+25%", label: "Ventas digitales (Mercado Liz)", color: "text-pink-700 dark:text-pink-300" },
+                                        { value: "−40%", label: "Costos móviles (Lennken)", color: "text-emerald-700 dark:text-emerald-300" },
                                     ].map((m) => (
                                         <div key={m.label} className="flex items-baseline gap-3">
                                             <span className={`text-xl font-bold ${m.color}`}>{m.value}</span>
-                                            <span className="text-xs text-gray-300 leading-tight">{m.label}</span>
+                                            <span className="text-xs text-gray-700 dark:text-gray-300 leading-tight">{m.label}</span>
                                         </div>
                                     ))}
                                 </div>
                             </div>
 
                             {/* Descargar CV */}
-                            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
-                                <h3 className="font-semibold text-white mb-2">CV completo</h3>
-                                <p className="text-gray-400 text-sm mb-4">
+                            <div className="bg-white shadow-sm dark:shadow-none dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl p-5 border border-gray-200 dark:border-white/10">
+                                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">CV completo</h3>
+                                <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
                                     Currículum detallado con tecnologías, logros y proyectos.
                                 </p>
                                 <a
@@ -486,9 +486,9 @@ function Experience() {
 
                 {/* Formación & Reconocimientos */}
                 <section className="mt-16">
-                    <h2 className="text-2xl font-bold text-white mb-6">
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
                         Formación &{" "}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 dark:from-cyan-400 to-purple-600 dark:to-purple-400">
                             Reconocimientos
                         </span>
                     </h2>
@@ -497,15 +497,15 @@ function Experience() {
                         {FORMATION.map((f) => (
                             <div
                                 key={f.title}
-                                className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-white/10 flex items-start gap-4"
+                                className="bg-white shadow-sm dark:shadow-none dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-200 dark:border-white/10 flex items-start gap-4"
                             >
                                 <div className="w-12 h-12 rounded-xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center flex-shrink-0">
-                                    <GraduationCap className="w-6 h-6 text-cyan-300" />
+                                    <GraduationCap className="w-6 h-6 text-cyan-700 dark:text-cyan-300" />
                                 </div>
                                 <div>
-                                    <h3 className="font-semibold text-white">{f.title}</h3>
-                                    <p className="text-sm text-gray-400">{f.school}</p>
-                                    <p className="text-xs text-cyan-300 mt-1">
+                                    <h3 className="font-semibold text-gray-900 dark:text-white">{f.title}</h3>
+                                    <p className="text-sm text-gray-600 dark:text-gray-400">{f.school}</p>
+                                    <p className="text-xs text-cyan-700 dark:text-cyan-300 mt-1">
                                         {f.period} · {f.note}
                                     </p>
                                 </div>
@@ -515,17 +515,17 @@ function Experience() {
                         {AWARDS.map((a) => (
                             <div
                                 key={a.title}
-                                className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-white/10 flex items-start gap-4"
+                                className="bg-white shadow-sm dark:shadow-none dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-200 dark:border-white/10 flex items-start gap-4"
                             >
                                 <div className="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center flex-shrink-0">
-                                    <Trophy className="w-6 h-6 text-amber-300" />
+                                    <Trophy className="w-6 h-6 text-amber-700 dark:text-amber-300" />
                                 </div>
                                 <div>
-                                    <h3 className="font-semibold text-white">{a.title}</h3>
-                                    <p className="text-sm text-gray-400">
+                                    <h3 className="font-semibold text-gray-900 dark:text-white">{a.title}</h3>
+                                    <p className="text-sm text-gray-600 dark:text-gray-400">
                                         {a.context} · {a.year}
                                     </p>
-                                    <p className="text-xs text-gray-300 mt-1">{a.description}</p>
+                                    <p className="text-xs text-gray-700 dark:text-gray-300 mt-1">{a.description}</p>
                                 </div>
                             </div>
                         ))}
@@ -535,13 +535,13 @@ function Experience() {
                 {/* Stack por categoría */}
                 <section className="mt-16">
                     <div className="mb-6">
-                        <h2 className="text-2xl font-bold text-white">
+                        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
                             Stack{" "}
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 dark:from-cyan-400 to-purple-600 dark:to-purple-400">
                                 completo
                             </span>
                         </h2>
-                        <p className="text-gray-400">Tecnologías a lo largo de mi carrera</p>
+                        <p className="text-gray-600 dark:text-gray-400">Tecnologías a lo largo de mi carrera</p>
                     </div>
 
                     <div className="grid md:grid-cols-3 gap-4">
@@ -567,9 +567,9 @@ function Experience() {
                         ].map((group) => (
                             <div
                                 key={group.title}
-                                className={`bg-gray-800/50 backdrop-blur-sm rounded-2xl p-5 border ${group.color}`}
+                                className={`bg-white shadow-sm dark:shadow-none dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl p-5 border ${group.color}`}
                             >
-                                <h3 className="text-sm font-semibold text-gray-200 mb-3 flex items-center gap-2">
+                                <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-3 flex items-center gap-2">
                                     <span className={`w-2.5 h-2.5 rounded-full ${group.dot}`} />
                                     {group.title}
                                 </h3>
@@ -577,7 +577,7 @@ function Experience() {
                                     {group.items.map((t) => (
                                         <span
                                             key={t}
-                                            className="px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-gray-200"
+                                            className="px-2.5 py-1 bg-gray-900/5 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-full text-xs text-gray-800 dark:text-gray-200"
                                         >
                                             {t}
                                         </span>

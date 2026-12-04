@@ -32,16 +32,16 @@ const EXPERIENCE = calculateExperience(PROFILE.careerStart);
 
 function Home() {
     return (
-        <main className="w-full min-h-screen bg-gradient-to-br from-gray-900 to-black p-4">
+        <main className="w-full min-h-screen bg-gradient-to-br from-gray-50 dark:from-gray-900 to-gray-100 dark:to-black p-4">
             <div className="max-w-7xl mx-auto">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-auto">
 
                     {/* ================= HERO ================= */}
                     <section className="lg:col-span-2 lg:row-span-2">
-                        <div className="bg-gradient-to-br from-indigo-900/80 to-purple-900/80 rounded-3xl p-8 h-full backdrop-blur-sm border border-white/10 shadow-2xl">
+                        <div className="bg-gradient-to-br from-indigo-50 dark:from-indigo-900/80 to-purple-100 dark:to-purple-900/80 rounded-3xl p-8 h-full backdrop-blur-sm border border-gray-200 dark:border-white/10 shadow-2xl">
                             <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
                                 <div className="relative flex-shrink-0">
-                                    <div className="w-48 h-48 rounded-3xl overflow-hidden border-4 border-white/20 shadow-xl">
+                                    <div className="w-48 h-48 rounded-3xl overflow-hidden border-4 border-gray-300 dark:border-white/20 shadow-xl">
                                         <img
                                             src="perfil.jpg"
                                             alt="Juan José Eusebio Rodríguez, Full-Stack Developer"
@@ -49,33 +49,33 @@ function Home() {
                                             loading="eager"
                                         />
                                     </div>
-                                    <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-medium backdrop-blur whitespace-nowrap">
+                                    <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-800 dark:text-emerald-200 text-xs font-medium backdrop-blur whitespace-nowrap">
                                         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                                         Disponible para proyectos
                                     </span>
                                 </div>
 
                                 <div className="flex-1 text-center md:text-left">
-                                    <p className="text-sm uppercase tracking-widest text-cyan-300/80 font-semibold mb-2">
+                                    <p className="text-sm uppercase tracking-widest text-cyan-700/80 dark:text-cyan-300/80 font-semibold mb-2">
                                         Full-Stack Developer · +{EXPERIENCE} años
                                     </p>
 
-                                    <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
+                                    <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 leading-tight">
                                         Hola 👋 Soy{" "}
-                                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
+                                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 dark:from-cyan-400 to-purple-600 dark:to-purple-400">
                                             Juan José
                                         </span>
                                     </h1>
 
-                                    <p className="text-gray-200 text-lg leading-relaxed">
+                                    <p className="text-gray-800 dark:text-gray-200 text-lg leading-relaxed">
                                         Construyo aplicaciones web{" "}
-                                        <span className="text-cyan-300 font-semibold">escalables</span> y
+                                        <span className="text-cyan-700 dark:text-cyan-300 font-semibold">escalables</span> y
                                         optimizo sistemas heredados. Combino un front-end sólido en{" "}
-                                        <span className="text-purple-300 font-semibold">React / TypeScript</span>{" "}
+                                        <span className="text-purple-700 dark:text-purple-300 font-semibold">React / TypeScript</span>{" "}
                                         con bases de back-end en{" "}
-                                        <span className="text-pink-300 font-semibold">.NET 8 / SQL Server</span>{" "}
+                                        <span className="text-pink-700 dark:text-pink-300 font-semibold">.NET 8 / SQL Server</span>{" "}
                                         para entregar soluciones orientadas a la{" "}
-                                        <span className="text-yellow-300 font-semibold">reducción de costos</span>{" "}
+                                        <span className="text-yellow-700 dark:text-yellow-300 font-semibold">reducción de costos</span>{" "}
                                         y la mejora del rendimiento.
                                     </p>
 
@@ -83,7 +83,7 @@ function Home() {
                                         {["React", "TypeScript", ".NET 8", "SQL Server", "Next.js", "Ionic"].map((t) => (
                                             <span
                                                 key={t}
-                                                className="px-3 py-1 rounded-full bg-white/10 border border-white/10 text-sm text-gray-100"
+                                                className="px-3 py-1 rounded-full bg-gray-900/5 dark:bg-white/10 border border-gray-200 dark:border-white/10 text-sm text-gray-800 dark:text-gray-100"
                                             >
                                                 {t}
                                             </span>
@@ -92,16 +92,16 @@ function Home() {
 
                                     <div className="grid grid-cols-3 gap-4 mt-6 max-w-md mx-auto md:mx-0">
                                         <div>
-                                            <p className="text-2xl md:text-3xl font-bold text-cyan-300">+{EXPERIENCE}</p>
-                                            <p className="text-xs text-gray-400 uppercase tracking-wider">Años exp.</p>
+                                            <p className="text-2xl md:text-3xl font-bold text-cyan-700 dark:text-cyan-300">+{EXPERIENCE}</p>
+                                            <p className="text-xs text-gray-600 dark:text-gray-400 uppercase tracking-wider">Años exp.</p>
                                         </div>
                                         <div>
-                                            <p className="text-2xl md:text-3xl font-bold text-purple-300">−67%</p>
-                                            <p className="text-xs text-gray-400 uppercase tracking-wider">Tiempo facturas</p>
+                                            <p className="text-2xl md:text-3xl font-bold text-purple-700 dark:text-purple-300">−67%</p>
+                                            <p className="text-xs text-gray-600 dark:text-gray-400 uppercase tracking-wider">Tiempo facturas</p>
                                         </div>
                                         <div>
-                                            <p className="text-2xl md:text-3xl font-bold text-pink-300">+30%</p>
-                                            <p className="text-xs text-gray-400 uppercase tracking-wider">Rendimiento</p>
+                                            <p className="text-2xl md:text-3xl font-bold text-pink-700 dark:text-pink-300">+30%</p>
+                                            <p className="text-xs text-gray-600 dark:text-gray-400 uppercase tracking-wider">Rendimiento</p>
                                         </div>
                                     </div>
 
@@ -116,7 +116,7 @@ function Home() {
                                         <a
                                             href={`mailto:${PROFILE.email}`}
                                             aria-label="Enviar correo"
-                                            className="px-5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white font-semibold hover:bg-white/20 transition"
+                                            className="px-5 py-2.5 rounded-xl bg-gray-900/5 dark:bg-white/10 border border-gray-300 dark:border-white/20 text-gray-900 dark:text-white font-semibold hover:bg-gray-900/10 dark:hover:bg-white/20 transition"
                                         >
                                             Contacto
                                         </a>
@@ -124,7 +124,7 @@ function Home() {
                                             href={PROFILE.cvPath}
                                             download="cve_juan_jose_eusebio_rodriguez.pdf"
                                             aria-label="Descargar CV en PDF"
-                                            className="px-5 py-2.5 rounded-xl text-gray-200 hover:text-white font-semibold transition underline-offset-4 hover:underline"
+                                            className="px-5 py-2.5 rounded-xl text-gray-800 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white font-semibold transition underline-offset-4 hover:underline"
                                         >
                                             Descargar CV →
                                         </a>
@@ -208,16 +208,16 @@ function Home() {
 
                     {/* ================= STACK ================= */}
                     <section id="stack" className="lg:col-span-2 scroll-mt-6">
-                        <div className="bg-gray-800/50 backdrop-blur-sm rounded-3xl p-8 border border-white/10 shadow-xl">
-                            <h2 className="text-3xl font-bold text-white mb-2 text-center">Stack Tecnológico</h2>
-                            <p className="text-gray-400 text-sm text-center mb-8">
+                        <div className="bg-white dark:bg-gray-800/50 backdrop-blur-sm rounded-3xl p-8 border border-gray-200 dark:border-white/10 shadow-xl">
+                            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2 text-center">Stack Tecnológico</h2>
+                            <p className="text-gray-600 dark:text-gray-400 text-sm text-center mb-8">
                                 Herramientas que uso a diario para construir y optimizar productos.
                             </p>
 
                             <div className="space-y-8">
                                 {/* Front-end */}
                                 <div>
-                                    <h3 className="text-xl font-semibold text-cyan-300 mb-4 flex items-center">
+                                    <h3 className="text-xl font-semibold text-cyan-700 dark:text-cyan-300 mb-4 flex items-center">
                                         <span className="w-3 h-3 bg-cyan-400 rounded-full mr-2" />
                                         Front-end
                                     </h3>
@@ -230,7 +230,7 @@ function Home() {
 
                                 {/* Estilos */}
                                 <div>
-                                    <h3 className="text-xl font-semibold text-purple-300 mb-4 flex items-center">
+                                    <h3 className="text-xl font-semibold text-purple-700 dark:text-purple-300 mb-4 flex items-center">
                                         <span className="w-3 h-3 bg-purple-400 rounded-full mr-2" />
                                         Estilos
                                     </h3>
@@ -243,7 +243,7 @@ function Home() {
 
                                 {/* Back-end */}
                                 <div>
-                                    <h3 className="text-xl font-semibold text-pink-300 mb-4 flex items-center">
+                                    <h3 className="text-xl font-semibold text-pink-700 dark:text-pink-300 mb-4 flex items-center">
                                         <span className="w-3 h-3 bg-pink-400 rounded-full mr-2" />
                                         Back-end
                                     </h3>
@@ -256,7 +256,7 @@ function Home() {
 
                                 {/* Base de datos */}
                                 <div>
-                                    <h3 className="text-xl font-semibold text-yellow-300 mb-4 flex items-center">
+                                    <h3 className="text-xl font-semibold text-yellow-700 dark:text-yellow-300 mb-4 flex items-center">
                                         <span className="w-3 h-3 bg-yellow-400 rounded-full mr-2" />
                                         Base de datos
                                     </h3>
@@ -269,7 +269,7 @@ function Home() {
 
                                 {/* Herramientas */}
                                 <div>
-                                    <h3 className="text-xl font-semibold text-green-300 mb-4 flex items-center">
+                                    <h3 className="text-xl font-semibold text-green-700 dark:text-green-300 mb-4 flex items-center">
                                         <span className="w-3 h-3 bg-green-400 rounded-full mr-2" />
                                         Herramientas
                                     </h3>
@@ -282,7 +282,7 @@ function Home() {
 
                                 {/* Tecnologías en práctica */}
                                 <div>
-                                    <h3 className="text-xl font-semibold text-orange-300 mb-4 flex items-center">
+                                    <h3 className="text-xl font-semibold text-orange-700 dark:text-orange-300 mb-4 flex items-center">
                                         <span className="w-3 h-3 bg-orange-400 rounded-full mr-2" />
                                         Tecnologías en práctica
                                     </h3>
@@ -294,15 +294,15 @@ function Home() {
                                 </div>
 
                                 {/* Prácticas / metodologías */}
-                                <div className="pt-2 border-t border-white/10">
-                                    <p className="text-xs uppercase tracking-widest text-gray-400 mb-3 text-center">
+                                <div className="pt-2 border-t border-gray-200 dark:border-white/10">
+                                    <p className="text-xs uppercase tracking-widest text-gray-600 dark:text-gray-400 mb-3 text-center">
                                         Metodologías y prácticas
                                     </p>
                                     <div className="flex flex-wrap justify-center gap-3">
                                         {["Scrum", "APIs RESTful", "CI/CD", "CS Facturación", "Testing (Jest)"].map((item) => (
                                             <span
                                                 key={item}
-                                                className="px-3 py-1 rounded-full bg-white/10 border border-white/10 text-sm text-gray-200"
+                                                className="px-3 py-1 rounded-full bg-gray-900/5 dark:bg-white/10 border border-gray-200 dark:border-white/10 text-sm text-gray-800 dark:text-gray-200"
                                             >
                                                 {item}
                                             </span>
@@ -367,7 +367,7 @@ function TechIcon({ name }: { name: string }) {
             aria-label={info.label}
             title={info.label}
         >
-            <div className="w-16 h-16 rounded-xl bg-gray-900/50 backdrop-blur-sm border border-white/10 flex items-center justify-center shadow-lg group-hover:shadow-2xl group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+            <div className="w-16 h-16 rounded-xl bg-gray-100 dark:bg-gray-900/50 backdrop-blur-sm border border-gray-200 dark:border-white/10 flex items-center justify-center shadow-lg group-hover:shadow-2xl group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
                 <img
                     src={info.url}
                     alt={info.label}
