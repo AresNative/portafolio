@@ -4,6 +4,8 @@ import Home from "./pages/home";
 import Experience from "./pages/experience";
 import Educacion from "./pages/educacion";
 import Blog from "./pages/blog"; // Nueva sección de blog
+import BlogPostPage from "./pages/blog/post";
+import AdminBlog from "./pages/blog/admin";
 
 function App() {
     return (
@@ -15,6 +17,8 @@ function App() {
                     <Route path="/experience" element={<Experience />} />
                     <Route path="/educacion" element={<Educacion />} />
                     <Route path="/blog" element={<Blog />} />
+                    <Route path="/blog/:slug" element={<BlogPostPage />} />
+                    <Route path="/admin" element={<AdminBlog />} />
                     <Route path='*' element={
                         <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
                             <div className="text-center max-w-2xl">
