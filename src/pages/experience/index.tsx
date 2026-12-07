@@ -47,7 +47,7 @@ const EXPERIENCES: ExperienceItem[] = [
             "Implementación de Redux y React Hook Form en flujos críticos",
             "+30 % de rendimiento general tras auditoría y optimización",
         ],
-        links: [{ label: "Ver sitio", url: "https://sjia-xi-lovat.vercel.app/" }],
+        links: [{ label: "Ver sitio", url: "https://siga-xi-lovat.vercel.app/" }],
         type: "contract",
         current: true,
     },
