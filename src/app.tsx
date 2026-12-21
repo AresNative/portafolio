@@ -34,6 +34,11 @@ function App() {
                         <Route path="code" element={<AdminCode />} />
                     </Route>
 
+                    {/* --- REDIRECCIONES DE ENLACES ANTIGUOS --- */}
+                    <Route path="/education" element={<Navigate to="/educacion" replace />} />
+                    <Route path="/contact" element={<Navigate to="/" replace />} />
+                    <Route path="/code/:slug" element={<Navigate to="/code" replace />} />
+
                     {/* --- 404 NOT FOUND --- */}
                     <Route
                         path="*"
