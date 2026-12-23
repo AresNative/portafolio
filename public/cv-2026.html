@@ -196,6 +196,35 @@
             font-weight: bold;
         }
 
+        /* BOTÓN DE IDIOMA */
+        .lang-toggle {
+            position: fixed;
+            top: 22px;
+            right: 22px;
+            z-index: 1000;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 1px;
+            padding: 8px 16px;
+            border: 2px solid #1e2b3c;
+            border-radius: 20px;
+            background: #ffffff;
+            color: #1e2b3c;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,.35);
+            transition: background .2s, color .2s, transform .1s;
+        }
+
+        .lang-toggle:hover {
+            background: #1e2b3c;
+            color: #ffffff;
+        }
+
+        .lang-toggle:active {
+            transform: scale(0.96);
+        }
+
         /* SALTO DE PÁGINA */
         .page-break {
             page-break-before: always;
@@ -279,51 +308,57 @@
     .skill-label  { font-size: 6.8pt; padding-right: 10px; }
     .skill-values { font-size: 8pt; }
 
+    /* El botón de idioma no se imprime */
+    .lang-toggle { display: none !important; }
+
     /* AJUSTE FINO (solo si hace falta):
        1 = normal | 0.95 = todo un poco más pequeño | 1.05 = más grande
-    .page { zoom: 1; }
     */
+    .page { zoom: 1; }
 }
     </style>
 </head>
 <body>
 
+    <!-- BOTÓN PARA CAMBIAR DE IDIOMA -->
+    <button id="langToggle" class="lang-toggle" type="button" title="Switch to English">EN</button>
+
     <!-- PÁGINA 1 -->
     <div class="page">
         <div class="header">
             <h1>JUAN JOSÉ EUSEBIO RODRÍGUEZ</h1>
-            <h2>Full-Stack Developer | Técnico en Programación </h2>
+            <h2 data-en="Full-Stack Developer | Software Engineering Technician">Full-Stack Developer | Técnico en Programación</h2>
             <p>Ensenada, B.C. • +52 646 289 54 21 • juanerpgr@gmail.com • <a href="https://miportafolio-3de0c.web.app/" style="color:#fff" target="_blank">https://eusebio.dev</a></p>
         </div>
 
         <div class="content">
-            <div class="section-title">PERFIL</div>
-            <p>Programador Full-Stack con más de 7 años de experiencia en el ciclo completo de desarrollo de software. Especializado en la arquitectura de aplicaciones web escalables y la optimización de sistemas heredados. Combino un profundo conocimiento en Front-End (React/TypeScript) con sólidas bases en Back-End (.NET/SQL) para entregar soluciones de alto impacto orientadas a la reducción de costos operativos.</p>
-            <p>Inicié en el desarrollo de software a temprana edad, lo que me permitió adquirir una visión integral de los proyectos tecnológicos, contemplando tanto las necesidades del negocio como la experiencia del usuario final.</p>
-            <p>Más allá del desarrollo, cuento con experiencia en auditoría y revisión de código, lo que me permite identificar cuellos de botella, proponer mejoras de rendimiento y optimizar procesos para reducir costos de infraestructura y mantenimiento.</p>
+            <div class="section-title" data-en="PROFILE">PERFIL</div>
+            <p data-en="Full-Stack Developer with over 7 years of experience across the complete software development lifecycle. Specialized in scalable web application architecture and legacy system optimization. I combine deep Front-End knowledge (React/TypeScript) with solid Back-End foundations (.NET/SQL) to deliver high-impact solutions focused on reducing operational costs.">Programador Full-Stack con más de 7 años de experiencia en el ciclo completo de desarrollo de software. Especializado en la arquitectura de aplicaciones web escalables y la optimización de sistemas heredados. Combino un profundo conocimiento en Front-End (React/TypeScript) con sólidas bases en Back-End (.NET/SQL) para entregar soluciones de alto impacto orientadas a la reducción de costos operativos.</p>
+            <p data-en="I began developing software at an early age, which allowed me to gain a comprehensive view of technology projects, considering both business needs and end-user experience.">Inicié en el desarrollo de software a temprana edad, lo que me permitió adquirir una visión integral de los proyectos tecnológicos, contemplando tanto las necesidades del negocio como la experiencia del usuario final.</p>
+            <p data-en="Beyond development, I have experience in code auditing and review, which allows me to identify bottlenecks, propose performance improvements and optimize processes to reduce infrastructure and maintenance costs.">Más allá del desarrollo, cuento con experiencia en auditoría y revisión de código, lo que me permite identificar cuellos de botella, proponer mejoras de rendimiento y optimizar procesos para reducir costos de infraestructura y mantenimiento.</p>
 
-            <div class="section-title">EXPERIENCIA LABORAL</div>
+            <div class="section-title" data-en="WORK EXPERIENCE">EXPERIENCIA LABORAL</div>
 
             <div class="job">
                 <div class="job-left">
-                    oct. 2026 - actualidad
+                    <span data-en="Oct 2026 - Present">oct. 2026 - actualidad</span>
                     <div class="job-tech" style="font-size: 0.9em; color: #666; bottom: 0px;">
                         React | .NET 8 | TypeScript | SQL Server | Vercel | Firebase
                     </div>
                 </div>
                 <div class="job-right">
-                    <div class="job-title">Desarrollador Independiente, Freelance - Ensenada, B.C.</div>
+                    <div class="job-title" data-en="Independent Developer, Freelance - Ensenada, B.C.">Desarrollador Independiente, Freelance - Ensenada, B.C.</div>
                     <a href="https://siga-xi-lovat.vercel.app/" class="job-links" target="_blank">https://siga-xi-lovat.vercel.app/</a>
-                    <div class="job-desc"><span>Responsabilidades:</span> Desarrollo de aplicaciones web e interfaces con React, TypeScript y Tailwind CSS.
+                    <div class="job-desc" data-en="&lt;span&gt;Responsibilities:&lt;/span&gt; Web application and UI development with React, TypeScript and Tailwind CSS. RESTful API integration with offline support and multiple services such as STRIPE and CS FACTURACION."><span>Responsabilidades:</span> Desarrollo de aplicaciones web e interfaces con React, TypeScript y Tailwind CSS.
                         Integración de APIs RESTful con soporte offline y multiples servicios como STRIPE y CS FACTURACION.</div>
-                    <div class="job-achievements"><span>Logros Clave:</span> Reducción en <b>67%</b> la espera para la presentación de facturas y la entrega de productos. Implementación de Redux y React Hook-Form. Ejecuté auditorías de código y optimización de sistemas con React, .NET 8 y SQL Server, <b>mejorando el rendimiento
+                    <div class="job-achievements" data-en="&lt;span&gt;Key Achievements:&lt;/span&gt; Reduced invoice submission and product delivery wait times by &lt;b&gt;67%&lt;/b&gt;. Implemented Redux and React Hook-Form. Performed code audits and system optimization with React, .NET 8 and SQL Server, &lt;b&gt;improving overall performance by 30%&lt;/b&gt;."><span>Logros Clave:</span> Reducción en <b>67%</b> la espera para la presentación de facturas y la entrega de productos. Implementación de Redux y React Hook-Form. Ejecuté auditorías de código y optimización de sistemas con React, .NET 8 y SQL Server, <b>mejorando el rendimiento
                         general en un 30%</b></div>
                 </div>
             </div>
 
             <div class="job">
                 <div class="job-left">
-                    oct. 2024 - oct. 2026
+                    <span data-en="Oct 2024 - Oct 2026">oct. 2024 - oct. 2026</span>
                     <div class="job-tech" style="font-size: 0.9em; color: #666; bottom: 0px;">React | .NET 8 | TypeScript | SQL Server | Ionic | Node.js | Python | Vercel | Firebase</div>
                 </div>
                 <div class="job-right">
@@ -332,66 +367,66 @@
                     <a href="https://pick-up.mercadosliz.com/" class="job-links" target="_blank">https://pick-up.mercadosliz.com/</a>
                     <a href="https://admin.mercadosliz.com" class="job-links" target="_blank">https://admin.mercadosliz.com</a> </br>
                     <a href="https://play.google.com/store/apps/details?id=com.eusebiodev.pickupliz&hl=es_VE" class="job-links" target="_blank">APP: Mercado Liz Pick Up</a>
-                    <div class="job-desc"><span>Responsabilidades:</span> Arquitectura y desarrollo del ecosistema digital interno de la empresa. Migración de sistemas heredados hacia tecnologías modernas. Gestión de bases de datos SQL Server.</div>
-                    <div class="job-achievements"><span>Logros Clave:</span> Implementación de sistemas modernos para monitoreo en tiempo real de ventas, compras, inventarios e inventario con .NET 8 + React. Desarrollo y publicación de la app móvil de venta online Pickup LiZ (Google Play) con Ionic + React + .NET 8, junto con el sitio pick-up.mercadosliz.com, <b>aumentando la eficiencia operativa y las ventas digitales en un 25%</b>.</div>
+                    <div class="job-desc" data-en="&lt;span&gt;Responsibilities:&lt;/span&gt; Architecture and development of the company's internal digital ecosystem. Migration of legacy systems to modern technologies. SQL Server database management."><span>Responsabilidades:</span> Arquitectura y desarrollo del ecosistema digital interno de la empresa. Migración de sistemas heredados hacia tecnologías modernas. Gestión de bases de datos SQL Server.</div>
+                    <div class="job-achievements" data-en="&lt;span&gt;Key Achievements:&lt;/span&gt; Implemented modern systems for real-time monitoring of sales, purchases and inventory with .NET 8 + React. Developed and published the Pickup LiZ online sales mobile app (Google Play) with Ionic + React + .NET 8, along with the pick-up.mercadosliz.com site, &lt;b&gt;increasing operational efficiency and digital sales by 25%&lt;/b&gt;."><span>Logros Clave:</span> Implementación de sistemas modernos para monitoreo en tiempo real de ventas, compras, inventarios e inventario con .NET 8 + React. Desarrollo y publicación de la app móvil de venta online Pickup LiZ (Google Play) con Ionic + React + .NET 8, junto con el sitio pick-up.mercadosliz.com, <b>aumentando la eficiencia operativa y las ventas digitales en un 25%</b>.</div>
                 </div>
             </div>
 
             <div class="job">
                 <div class="job-left">
-                    oct. 2023 - jul. 2024
+                    <span data-en="Oct 2023 - Jul 2024">oct. 2023 - jul. 2024</span>
                 <div class="job-tech" style="font-size: 0.9em; color: #666; bottom: 0px;">React | TypeScript | Next.js | Scrum</div>
                 </div>
                 <div class="job-right">
                     <div class="job-title">Front-End Developer, Devclimbers - Ensenada, B.C.</div>
                     <a href="https://devclimbers.com" class="job-links" target="_blank">https://devclimbers.com</a> </br>
                     <a href="https://www.cttauctions.com/" class="job-links" target="_blank">https://www.cttauctions.com/</a>
-                    <div class="job-desc"><span>Responsabilidades:</span> Desarrollo de interfaces UI reutilizables y React con TypeScript. Implementación de capas de seguridad en cliente.</div>
-                    <div class="job-achievements"><span>Logros Clave:</span> Lanzamiento de productos web con cero incidencias críticas en producción. Estandarización de componentes visuales reduciendo tiempo de desarrollo en un <b>20%</b>.</div>
+                    <div class="job-desc" data-en="&lt;span&gt;Responsibilities:&lt;/span&gt; Development of reusable UI interfaces and React with TypeScript. Implementation of client-side security layers."><span>Responsabilidades:</span> Desarrollo de interfaces UI reutilizables y React con TypeScript. Implementación de capas de seguridad en cliente.</div>
+                    <div class="job-achievements" data-en="&lt;span&gt;Key Achievements:&lt;/span&gt; Launched web products with zero critical incidents in production. Standardized visual components, reducing development time by &lt;b&gt;20%&lt;/b&gt;."><span>Logros Clave:</span> Lanzamiento de productos web con cero incidencias críticas en producción. Estandarización de componentes visuales reduciendo tiempo de desarrollo en un <b>20%</b>.</div>
                 </div>
             </div>
 
             <div class="job">
                 <div class="job-left">
-                    ago. 2021 - may. 2023
+                    <span data-en="Aug 2021 - May 2023">ago. 2021 - may. 2023</span>
                     <div class="job-tech" style="font-size: 0.9em; color: #666; bottom: 0px;">Ionic | React | TypeScript</div>
                 </div>
                 <div class="job-right">
-                    <div class="job-title">Mobile Developer, Lennken Group - Ciudad de México (Remoto)</div>
+                    <div class="job-title" data-en="Mobile Developer, Lennken Group - Mexico City (Remote)">Mobile Developer, Lennken Group - Ciudad de México (Remoto)</div>
                     <a href="https://lennken.com" class="job-links" target="_blank">https://lennken.com</a></br>
                     <a href="https://play.google.com/store/apps/details?id=com.lennken.feldbit&hl=es_VE" class="job-links" target="_blank">APP: eXurvey</a>
-                    <div class="job-desc"><span>Responsabilidades:</span> Desarrollo de apps híbridas con Ionic, React y TypeScript. Integración de APIs RESTful con soporte offline.</div>
-                    <div class="job-achievements"><span>Logros Clave:</span> Adaptación de código base para despliegue simultáneo en iOS y Android, reduciendo costos de desarrollo móvil en un <b>40%</b>. Implementación de Redux y React Hook-Form.</div>
+                    <div class="job-desc" data-en="&lt;span&gt;Responsibilities:&lt;/span&gt; Hybrid app development with Ionic, React and TypeScript. RESTful API integration with offline support."><span>Responsabilidades:</span> Desarrollo de apps híbridas con Ionic, React y TypeScript. Integración de APIs RESTful con soporte offline.</div>
+                    <div class="job-achievements" data-en="&lt;span&gt;Key Achievements:&lt;/span&gt; Adapted the codebase for simultaneous iOS and Android deployment, reducing mobile development costs by &lt;b&gt;40%&lt;/b&gt;. Implemented Redux and React Hook-Form."><span>Logros Clave:</span> Adaptación de código base para despliegue simultáneo en iOS y Android, reduciendo costos de desarrollo móvil en un <b>40%</b>. Implementación de Redux y React Hook-Form.</div>
                 </div>
             </div>
 
             <div class="job">
                 <div class="job-left">
-                    abr. 2021 - jul. 2021
+                    <span data-en="Apr 2021 - Jul 2021">abr. 2021 - jul. 2021</span>
                     <div class="job-tech" style="font-size: 0.9em; color: #666; bottom: 0px;">Ionic | Angular | TypeScript | Firebase | MongoDB</div>
                 </div>
                 <div class="job-right">
-                    <div class="job-title">Mobile Developer, Momoxpam - Ensenada, B.C. (Remoto)</div>
-                    <div class="job-desc"><span>Responsabilidades:</span> Desarrollo de aplicaciones móviles híbridas con Ionic y React para venta y gestión de productos en una farmacia.</div>
-                    <div class="job-achievements"><span>Logros Clave:</span> Desarrollo exitoso de una aplicación móvil para la gestión de productos en una farmacia, mejorando la eficiencia operativa en un <b>30%</b>.</div>
+                    <div class="job-title" data-en="Mobile Developer, Momoxpam - Ensenada, B.C. (Remote)">Mobile Developer, Momoxpam - Ensenada, B.C. (Remoto)</div>
+                    <div class="job-desc" data-en="&lt;span&gt;Responsibilities:&lt;/span&gt; Development of hybrid mobile applications with Ionic and React for sales and product management in a pharmacy."><span>Responsabilidades:</span> Desarrollo de aplicaciones móviles híbridas con Ionic y React para venta y gestión de productos en una farmacia.</div>
+                    <div class="job-achievements" data-en="&lt;span&gt;Key Achievements:&lt;/span&gt; Successfully developed a mobile app for product management in a pharmacy, improving operational efficiency by &lt;b&gt;30%&lt;/b&gt;."><span>Logros Clave:</span> Desarrollo exitoso de una aplicación móvil para la gestión de productos en una farmacia, mejorando la eficiencia operativa en un <b>30%</b>.</div>
                     
                 </div>
             </div>
 
             <div class="job">
                 <div class="job-left">
-                    mar. 2019 - dic. 2020
+                    <span data-en="Mar 2019 - Dec 2020">mar. 2019 - dic. 2020</span>
                     <div class="job-tech" style="font-size: 0.9em; color: #666; bottom: 0px;">PHP | MySQL</div>
                 </div>
                 <div class="job-right">
                     <div class="job-title">Jr. Web Developer, Factory 1 - Ensenada, B.C.</div>
                     <a href="https://factory1fp.com/" class="job-links" target="_blank">https://factory1fp.com/</a>
-                    <div class="job-desc"><span>Responsabilidades:</span> Desarrollo de módulos internos para control de calidad. Diseño de bases de datos SQL Server para reportes.</div>
-                    <div class="job-achievements"><span>Logros Clave:</span> Automatización de documentos PDF y Excel (ahorro de 10 horas/semana), <b>reduciendo el tiempo de procesamiento de datos en un 50%</b>. Aplicación rigurosa de principios SOLID y POO.</div>
+                    <div class="job-desc" data-en="&lt;span&gt;Responsibilities:&lt;/span&gt; Development of internal modules for quality control. SQL Server database design for reporting."><span>Responsabilidades:</span> Desarrollo de módulos internos para control de calidad. Diseño de bases de datos SQL Server para reportes.</div>
+                    <div class="job-achievements" data-en="&lt;span&gt;Key Achievements:&lt;/span&gt; Automated PDF and Excel documents (saving 10 hours/week), &lt;b&gt;reducing data processing time by 50%&lt;/b&gt;. Rigorous application of SOLID principles and OOP."><span>Logros Clave:</span> Automatización de documentos PDF y Excel (ahorro de 10 horas/semana), <b>reduciendo el tiempo de procesamiento de datos en un 50%</b>. Aplicación rigurosa de principios SOLID y POO.</div>
                 </div>
             </div>
 
-            <div class="section-title">FORMACIÓN</div>
+            <div class="section-title" data-en="EDUCATION">FORMACIÓN</div>
             <!-- <div class="education-item">
                 <div class="edu-left">2022 - 2024</div>
                 <div class="edu-right">
@@ -402,40 +437,76 @@
             <div class="education-item">
                 <div class="edu-left">2017 - 2020</div>
                 <div class="edu-right">
-                    <div class="edu-title">Carrera Técnica en Programación, CECYTE B.C. - Ensenada</div>
-                    <div>Título Obtenido</div>
+                    <div class="edu-title" data-en="Technical Degree in Programming, CECYTE B.C. - Ensenada">Carrera Técnica en Programación, CECYTE B.C. - Ensenada</div>
+                    <div data-en="Degree Obtained">Título Obtenido</div>
                 </div>
             </div>
 
-            <div class="section-title">HABILIDADES</div>
+            <div class="section-title" data-en="SKILLS">HABILIDADES</div>
             <div class="skills-grid">
                 <div class="skill-row">
                     <div class="skill-label">Tech Stack Core</div>
                     <div class="skill-values">React • .NET 8 • TypeScript • SQL Server • Ionic • Node.js • Python</div>
                 </div>
                 <div class="skill-row">
-                    <div class="skill-label">Especialidad (Diario)</div>
-                    <div class="skill-values">React (Experimentado) • TypeScript (Experimentado) • Next.js (Experimentado) • .NET 8 (Experimentado) • SQL Server (Experimentado)</div>
+                    <div class="skill-label" data-en="Specialty (Daily)">Especialidad (Diario)</div>
+                    <div class="skill-values" data-en="React (Experienced) • TypeScript (Experienced) • Next.js (Experienced) • .NET 8 (Experienced) • SQL Server (Experienced)">React (Experimentado) • TypeScript (Experimentado) • Next.js (Experimentado) • .NET 8 (Experimentado) • SQL Server (Experimentado)</div>
                 </div>
                 <div class="skill-row">
-                    <div class="skill-label">Flujo (Recientes)</div>
-                    <div class="skill-values">Node.js (Experimentado) • Ionic (Experimentado) • MongoDB (Experimentado) • Firebase (Experimentado) • Python (Experimentado)</div>
+                    <div class="skill-label" data-en="Workflow (Recent)">Flujo (Recientes)</div>
+                    <div class="skill-values" data-en="Node.js (Experienced) • Ionic (Experienced) • MongoDB (Experienced) • Firebase (Experienced) • Python (Experienced)">Node.js (Experimentado) • Ionic (Experimentado) • MongoDB (Experimentado) • Firebase (Experimentado) • Python (Experimentado)</div>
                 </div>
                 <div class="skill-row">
-                    <div class="skill-label">Diseño</div>
+                    <div class="skill-label" data-en="Design">Diseño</div>
                     <div class="skill-values">CSS • SCSS • Tailwind CSS • Bootstrap</div>
                 </div>
                 <div class="skill-row">
-                    <div class="skill-label">Legacy / Soporte</div>
-                    <div class="skill-values">PHP • Java • MySQL • Mantenimiento y Migración</div>
+                    <div class="skill-label" data-en="Legacy / Support">Legacy / Soporte</div>
+                    <div class="skill-values" data-en="PHP • Java • MySQL • Maintenance &amp; Migration">PHP • Java • MySQL • Mantenimiento y Migración</div>
                 </div>
                 <div class="skill-row">
-                    <div class="skill-label">Herramientas</div>
-                    <div class="skill-values">APIs RESTful • Git/GitHub • Metodologías Agiles (Scrum) • Testing Automatizado (Jest) • CI/CD (Vercel/Firebase)</div>
+                    <div class="skill-label" data-en="Tools">Herramientas</div>
+                    <div class="skill-values" data-en="RESTful APIs • Git/GitHub • Agile Methodologies (Scrum) • Automated Testing (Jest) • CI/CD (Vercel/Firebase)">APIs RESTful • Git/GitHub • Metodologías Agiles (Scrum) • Testing Automatizado (Jest) • CI/CD (Vercel/Firebase)</div>
                 </div>
             </div>
         </div>
     </div>
+
+    <script>
+    (function () {
+        var STORAGE_KEY = 'cv-lang';
+        var btn = document.getElementById('langToggle');
+
+        function applyLang(lang) {
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-en]').forEach(function (el) {
+                // Guardamos el HTML original en español la primera vez
+                if (el.dataset.es === undefined) {
+                    el.dataset.es = el.innerHTML;
+                }
+                el.innerHTML = (lang === 'en') ? el.dataset.en : el.dataset.es;
+            });
+
+            // El botón muestra el idioma al que puedes cambiar
+            btn.textContent = (lang === 'en') ? 'ES' : 'EN';
+            btn.title = (lang === 'en') ? 'Cambiar a Español' : 'Switch to English';
+
+            try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+        }
+
+        btn.addEventListener('click', function () {
+            applyLang(document.documentElement.lang === 'en' ? 'es' : 'en');
+        });
+
+        // Recuperar preferencia guardada
+        var saved = null;
+        try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+        if (saved === 'en') {
+            applyLang('en');
+        }
+    })();
+    </script>
 
 </body>
 </html>
