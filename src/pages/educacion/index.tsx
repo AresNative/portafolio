@@ -1,8 +1,9 @@
 import { useState } from "react";
 import {
     GraduationCap, BookOpen, Award, Calendar, CheckCircle,
-    Clock, Code, Star, ChevronRight, Download, ExternalLink, Trophy,
+    Clock, Code, Star, ChevronRight, ExternalLink, Trophy,
 } from "lucide-react";
+import { SvgPdf } from "../../assets/pdf";
 
 // =====================================================================
 // CONFIG — agrega aquí nuevas entradas cuando completes más formación
@@ -22,7 +23,7 @@ interface EducationItem {
     certificateUrl?: string;
 }
 
-const CV_PATH = "./documents/cve.pdf";
+const CV_PATH = "/cv-2026.html";
 
 const EDUCATION: EducationItem[] = [
     {
@@ -318,11 +319,13 @@ function Educacion() {
                                 </p>
                                 <a
                                     href={CV_PATH}
-                                    download="Juan_Jose_Eusebio_Rodriguez_CV.pdf"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Ver CV completo en PDF"
                                     className="inline-flex items-center justify-center gap-2 w-full px-4 py-3 bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold rounded-lg hover:from-cyan-600 hover:to-purple-700 transition-all duration-300"
                                 >
-                                    <Download className="w-5 h-5" />
-                                    Descargar CV
+                                    <SvgPdf className="w-5 h-5 fill-white drop-shadow-lg group-hover:scale-110 transition-transform duration-300" />  
+                                    Ver CV
                                 </a>
                             </div>
                         </div>

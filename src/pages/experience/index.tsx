@@ -4,10 +4,11 @@ import {
     Clock, MapPin, ExternalLink, GraduationCap, Trophy,
 } from "lucide-react";
 import { calculateExperience } from "../home";
+import { SvgPdf } from "../../assets/pdf";
 
 // --- Config compartida (mantener en sync con Home) ---
 const CAREER_START = new Date(2019, 2, 1); // marzo 2019 (primer empleo — CV)
-const CV_PATH = "./documents/cve.pdf";
+const CV_PATH = "/cv-2026.html";
 const YEARS_OF_EXPERIENCE = calculateExperience(CAREER_START);
 
 // ---------- Tipos ----------
@@ -90,7 +91,7 @@ const EXPERIENCES: ExperienceItem[] = [
         ],
         links: [
             { label: "devclimbers.com", url: "https://devclimbers.com" },
-            { label: "ctauctions.com", url: "https://www.ctauctions.com/" },
+            { label: "cttauctions.com", url: "https://www.cttauctions.com/" },
         ],
         type: "full-time",
     },
@@ -142,7 +143,7 @@ const EXPERIENCES: ExperienceItem[] = [
             "Ahorro de 10 h/semana con automatización de documentos PDF y Excel",
             "Aplicación rigurosa de principios SOLID y POO",
         ],
-        links: [{ label: "factory1fq.com", url: "https://factory1fq.com/" }],
+        links: [{ label: "factory1fp.com", url: "https://factory1fp.com/" }],
         recommendation: {
             label: "Recomendación",
             url: "./documents/carta_de_recomendacion_factory.pdf",
@@ -473,11 +474,13 @@ function Experience() {
                                 </p>
                                 <a
                                     href={CV_PATH}
-                                    download="Juan_Jose_Eusebio_Rodriguez_CV.pdf"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Ver CV completo en PDF"
                                     className="inline-flex items-center justify-center gap-2 w-full px-4 py-3 bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold rounded-lg hover:from-cyan-600 hover:to-purple-700 transition-all duration-300"
                                 >
-                                    <Download className="w-5 h-5" />
-                                    Descargar CV
+                                    <SvgPdf className="w-5 h-5 fill-white drop-shadow-lg group-hover:scale-110 transition-transform duration-300" />                               
+                                    Ver CV
                                 </a>
                             </div>
                         </div>
