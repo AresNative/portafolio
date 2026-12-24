@@ -1,13 +1,13 @@
 import { SvgMail } from "../../assets/mail";
 import { SvgPdf } from "../../assets/pdf";
-
+import { Link } from "react-router-dom"; // Añadido para accesos rápidos
 // ---------- Configuración del perfil ----------
 // Cambia aquí y toda la página se actualiza.
 const PROFILE = {
     birthDate: new Date(2002, 11, 20), // 20 dic 2002
     careerStart: new Date(2019, 2, 1), // mar 2019 — inicio en desarrollo (ajústalo si prefieres mar 2019)
     email: "juanerpgr@gmail.com",
-    cvPath: "./documents/cve.pdf",
+    cvPath: "/cv-2026.html",
 } as const;
 
 function calculateAge(birthDate: Date): number {
@@ -43,7 +43,7 @@ function Home() {
                                 <div className="relative flex-shrink-0">
                                     <div className="w-48 h-48 rounded-3xl overflow-hidden border-4 border-gray-300 dark:border-white/20 shadow-xl">
                                         <img
-                                            src="perfil.jpg"
+                                            src="perfil.jpeg"
                                             alt="Juan José Eusebio Rodríguez, Full-Stack Developer"
                                             className="w-full h-full object-cover"
                                             loading="eager"
@@ -90,11 +90,11 @@ function Home() {
                                         ))}
                                     </div>
 
-                                    <div className="grid grid-cols-3 gap-4 mt-6 max-w-md mx-auto md:mx-0">
-                                        <div>
+                                    <div className="grid grid-cols-2 gap-4 mt-6 max-w-md mx-auto md:mx-0">
+                                        {/* <div>
                                             <p className="text-2xl md:text-3xl font-bold text-cyan-700 dark:text-cyan-300">+{EXPERIENCE}</p>
                                             <p className="text-xs text-gray-600 dark:text-gray-400 uppercase tracking-wider">Años exp.</p>
-                                        </div>
+                                        </div> */}
                                         <div>
                                             <p className="text-2xl md:text-3xl font-bold text-purple-700 dark:text-purple-300">−67%</p>
                                             <p className="text-xs text-gray-600 dark:text-gray-400 uppercase tracking-wider">Tiempo facturas</p>
@@ -122,11 +122,12 @@ function Home() {
                                         </a>
                                         <a
                                             href={PROFILE.cvPath}
-                                            download="cve_juan_jose_eusebio_rodriguez.pdf"
-                                            aria-label="Descargar CV en PDF"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label="Ver CV completo en PDF"
                                             className="px-5 py-2.5 rounded-xl text-gray-800 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white font-semibold transition underline-offset-4 hover:underline"
                                         >
-                                            Descargar CV →
+                                            Ver CV →
                                         </a>
                                     </div>
                                 </div>
@@ -161,20 +162,33 @@ function Home() {
                     </section>
 
                     {/* ================= PASIÓN ================= */}
-                    <section className="lg:col-span-2">
+                    <section className="lg:col-span-2 rounded-3xl border border-black/10">
                         <div
-                            className="relative rounded-3xl overflow-hidden h-full min-h-[200px] border border-white/10 shadow-xl group"
+                            className="relative rounded-3xl overflow-hidden h-full min-h-[220px] border border-black/10 shadow-xl group"
                             style={{
                                 backgroundImage: `url('/img/coding.gif')`,
                                 backgroundSize: "cover",
                                 backgroundPosition: "center",
                             }}
                         >
-                            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm group-hover:bg-black/70 transition-all duration-300" />
-                            <div className="relative z-10 p-8 h-full flex items-center">
-                                <p className="text-white text-xl md:text-2xl font-medium leading-relaxed">
-                                    Disfruto mucho del proceso de desarrollo de nuevos proyectos, desde la
-                                    concepción de la idea hasta la planificación de su ejecución.
+                            {/* Overlay con gradiente + blur para mayor legibilidad y profundidad */}
+                            <div className="absolute inset-0 bg-gradient-to-br from-black/75 via-black/60 to-purple-900/50 backdrop-blur-sm group-hover:from-black/85 group-hover:via-black/70 group-hover:to-purple-900/60 transition-all duration-500" />
+
+                            <div className="relative z-10 p-8 md:p-12 h-full flex flex-col justify-center">
+                                {/* Eyebrow / etiqueta superior */}
+                                <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-cyan-300/90 font-semibold mb-4">
+                                    <span className="w-8 h-px bg-gradient-to-r from-cyan-400 to-transparent" />
+                                    Filosofía de trabajo
+                                </span>
+
+                                {/* Copy principal con énfasis tipográfico */}
+                                <p className="text-white text-xl md:text-xl leading-relaxed max-w-2xl">
+                                    Me apasiona transformar ideas en{" "}
+                                    <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300">
+                                        productos digitales
+                                    </span>
+                                    : acompaño cada proyecto desde la concepción inicial hasta la
+                                    planificación estratégica de su ejecución, cuidando cada detalle del proceso.
                                 </p>
                             </div>
                         </div>
@@ -191,21 +205,76 @@ function Home() {
                         </div>
                     </section>
 
+                    {/* ================= ACCESOS RÁPIDOS ================= */}
+                    <section className="lg:col-span-3">
+                        <div className="bg-white dark:bg-gray-800/50 backdrop-blur-sm rounded-3xl p-8 border border-gray-200 dark:border-white/10 shadow-xl">
+                            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2 text-center">
+                                Accesos Rápidos
+                            </h2>
+                            <p className="text-gray-600 dark:text-gray-400 text-sm text-center mb-8">
+                                Explora las secciones principales de mi portfolio.
+                            </p>
+
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <Link
+                                    to="/experience"
+                                    aria-label="Ir a la sección de experiencia"
+                                    className="group flex flex-col items-center justify-center p-6 rounded-2xl bg-gradient-to-br from-amber-500/10 to-orange-600/10 dark:from-amber-500/20 dark:to-orange-600/20 border border-amber-500/30 hover:from-amber-500/20 hover:to-orange-600/20 dark:hover:from-amber-500/30 dark:hover:to-orange-600/30 hover:scale-105 hover:shadow-xl transition-all duration-300"
+                                >
+                                    <span className="text-4xl mb-3 group-hover:scale-110 transition-transform">💼</span>
+                                    <span className="text-gray-900 dark:text-white font-semibold">Experiencia</span>
+                                    <span className="text-xs text-gray-600 dark:text-gray-400 mt-1">Mi trayectoria</span>
+                                </Link>
+
+                                <Link
+                                    to="/educacion"
+                                    aria-label="Ir a la sección de educación"
+                                    className="group flex flex-col items-center justify-center p-6 rounded-2xl bg-gradient-to-br from-blue-500/10 to-cyan-600/10 dark:from-blue-500/20 dark:to-cyan-600/20 border border-blue-500/30 hover:from-blue-500/20 hover:to-cyan-600/20 dark:hover:from-blue-500/30 dark:hover:to-cyan-600/30 hover:scale-105 hover:shadow-xl transition-all duration-300"
+                                >
+                                    <span className="text-4xl mb-3 group-hover:scale-110 transition-transform">🎓</span>
+                                    <span className="text-gray-900 dark:text-white font-semibold">Educación</span>
+                                    <span className="text-xs text-gray-600 dark:text-gray-400 mt-1">Formación académica</span>
+                                </Link>
+
+                                <Link
+                                    to="/code"
+                                    aria-label="Ir al portfolio de código"
+                                    className="group flex flex-col items-center justify-center p-6 rounded-2xl bg-gradient-to-br from-emerald-500/10 to-teal-600/10 dark:from-emerald-500/20 dark:to-teal-600/20 border border-emerald-500/30 hover:from-emerald-500/20 hover:to-teal-600/20 dark:hover:from-emerald-500/30 dark:hover:to-teal-600/30 hover:scale-105 hover:shadow-xl transition-all duration-300"
+                                >
+                                    <span className="text-4xl mb-3 group-hover:scale-110 transition-transform">💻</span>
+                                    <span className="text-gray-900 dark:text-white font-semibold">Código</span>
+                                    <span className="text-xs text-gray-600 dark:text-gray-400 mt-1">Proyectos</span>
+                                </Link>
+
+                                <Link
+                                    to="/blog"
+                                    aria-label="Ir al blog"
+                                    className="group flex flex-col items-center justify-center p-6 rounded-2xl bg-gradient-to-br from-purple-500/10 to-pink-600/10 dark:from-purple-500/20 dark:to-pink-600/20 border border-purple-500/30 hover:from-purple-500/20 hover:to-pink-600/20 dark:hover:from-purple-500/30 dark:hover:to-pink-600/30 hover:scale-105 hover:shadow-xl transition-all duration-300"
+                                >
+                                    <span className="text-4xl mb-3 group-hover:scale-110 transition-transform">📝</span>
+                                    <span className="text-gray-900 dark:text-white font-semibold">Blog</span>
+                                    <span className="text-xs text-gray-600 dark:text-gray-400 mt-1">Artículos y notas</span>
+                                </Link>
+                            </div>
+                        </div>
+                    </section>
                     {/* ================= CV ================= */}
                     <section className="group">
                         <a
                             href={PROFILE.cvPath}
-                            download="cve_juan_jose_eusebio_rodriguez.pdf"
-                            aria-label="Descargar CV en PDF"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Ver CV completo en PDF"
                             className="block h-full"
                         >
                             <div className="bg-gradient-to-br from-blue-500/90 to-cyan-600/90 rounded-3xl p-8 h-full flex flex-col items-center justify-center text-center backdrop-blur-sm border border-white/10 shadow-xl hover:scale-[1.02] hover:rotate-[-2deg] transition-all duration-300">
                                 <SvgPdf className="w-32 h-32 fill-white drop-shadow-lg group-hover:scale-110 transition-transform duration-300" />
-                                <p className="text-white font-semibold mt-4 text-lg">Descargar CV</p>
+                                <p className="text-white font-semibold mt-4 text-lg">Ver CV</p>
                             </div>
                         </a>
                     </section>
 
+                    
                     {/* ================= STACK ================= */}
                     <section id="stack" className="lg:col-span-2 scroll-mt-6">
                         <div className="bg-white dark:bg-gray-800/50 backdrop-blur-sm rounded-3xl p-8 border border-gray-200 dark:border-white/10 shadow-xl">

@@ -46,14 +46,14 @@ function App() {
                             <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
                                 <div className="text-center max-w-2xl">
                                     <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
-                                        Oh vaya. ¡Lo has roto! 🫣
+                                        Oh vaya. ¡Lo has roto! 🤐
                                     </h1>
                                     <p className="text-gray-600 dark:text-gray-400 text-lg mb-8">
                                         La página que buscas no existe. Parece que te has perdido en el ciberespacio.
                                     </p>
                                     <div className="rounded-2xl overflow-hidden shadow-2xl max-w-lg mx-auto">
                                         <img
-                                            src="https://midu.dev/images/this-is-fine-404.gif"
+                                            src="/img/this-is-fine.webp"
                                             alt="404 - This is fine meme"
                                             className="w-full h-auto rounded-2xl"
                                         />
